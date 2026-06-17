@@ -72,6 +72,16 @@ window.MathJax = {
   .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:var(--card2);border:1px solid var(--line);color:var(--cyan)}
   .key{margin-top:8px;font-size:13px;color:#cde7d4;background:rgba(74,222,128,.07);border-left:3px solid var(--green);padding:8px 12px;border-radius:0 8px 8px 0}
   .key b{color:#eafff0}
+  details.symbols{margin:9px 0;background:var(--bg2);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  details.symbols summary{cursor:pointer;padding:9px 14px;color:var(--cyan);font-size:12.5px;font-weight:600;list-style:none;user-select:none}
+  details.symbols summary::-webkit-details-marker{display:none}
+  details.symbols summary::before{content:'📐 '}
+  details.symbols summary::after{content:' ▾';color:var(--mut)}
+  details.symbols[open] summary::after{content:' ▴'}
+  details.symbols[open] summary{border-bottom:1px solid var(--line)}
+  details.symbols ul{margin:0;padding:9px 16px 11px 32px}
+  details.symbols li{font-size:12.6px;color:var(--mut);margin-bottom:4px}
+  details.symbols li b{color:var(--txt)}
   footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:24px 0;margin-top:30px;text-align:center}
   .tag{font-size:11px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 </style>
@@ -130,6 +140,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Potencjał kopuły / przebicie</span>$V=\dfrac{Q}{4\pi\varepsilon_0 R},\qquad E_{przeb}\approx 3\cdot10^{6}\,\tfrac{\text{V}}{\text{m}}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$V$ — potencjał (napięcie) kopuły [V]</li><li>$Q$ — ładunek zgromadzony na kopule [C]</li><li>$R$ — promień kopuły [m]</li><li>$\varepsilon_0$ — przenikalność próżni, $8{,}85\cdot10^{-12}$ F/m</li><li>$E_{przeb}$ — pole przebicia powietrza (~$3\cdot10^6$ V/m)</li></ul></details>
         <p class="why">Taśma wnosi ładunek do wnętrza kopuły. Bo $\vec E=0$ w przewodniku, ładunek
         <b>natychmiast przechodzi na powierzchnię zewnętrzną</b> → wnętrze znów puste → można dokładać dalej.</p>
         <div class="key"><b>Pointa:</b> przenoszenie się nie nasyca, bo ładunek zawsze ucieka na zewnątrz. Stąd napięcia rzędu MV.</div>
@@ -153,6 +164,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Coulomb / Gauss</span>$\vec F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\hat r,\qquad \oint\vec E\cdot d\vec S=\dfrac{Q_{wew}}{\varepsilon_0}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec F$ — siła między ładunkami [N]</li><li>$q_1,q_2$ — wartości ładunków, ze znakiem [C]</li><li>$r$ — odległość między nimi [m]</li><li>$\hat r$ — wektor jednostkowy kierunku</li><li>$\vec E$ — pole elektryczne [V/m]</li><li>$d\vec S$ — element powierzchni, prostopadły [m²]</li><li>$\oint_S$ — całka po zamkniętej powierzchni</li><li>$Q_{wew}$ — ładunek zamknięty w środku [C]</li><li>$\varepsilon_0$ — przenikalność próżni</li></ul></details>
         <p class="why">Linie pola wychodzą z „+", wchodzą do „−". Przerywany okrąg to <b>powierzchnia Gaussa</b>:
         strumień zależy tylko od ładunku w środku, nie od kształtu powierzchni.</p>
         <div class="warn">Przy symetrii $E$ jest stałe na powierzchni i wychodzi przed całkę: $E\cdot S=Q_{wew}/\varepsilon_0$.</div>
@@ -176,6 +188,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Warunki + efekt ostrza</span>$\vec E_{wewn}=0,\quad E=\dfrac{\sigma}{\varepsilon_0},\quad \sigma\propto\dfrac{1}{R_{krzyw}}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec E_{wewn}$ — pole wewnątrz przewodnika [V/m]</li><li>$V$ — potencjał (stały) [V]</li><li>$\sigma$ — gęstość powierzchniowa ładunku [C/m²] (tu: ładunek, nie przewodnictwo!)</li><li>$\varepsilon_0$ — przenikalność próżni</li><li>$R_{krzyw}$ — promień krzywizny powierzchni [m]</li></ul></details>
         <p class="why">Skoro $V=$const, gęstość $\sigma$ jest <b>największa przy małym promieniu krzywizny</b> (ostrza).
         Mały $R$ → duże $\sigma$ → ogromne lokalne $E$ → jonizacja powietrza (wiatr elektryczny, piorunochron).</p>
         <div class="key"><b>Klucz:</b> wiatr to ruch <b>zjonizowanych cząsteczek powietrza</b>, nie elektronów.</div>
@@ -199,6 +212,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Zachowawczość, potencjał</span>$\oint\vec E\cdot d\vec l=0,\quad V=-\!\int\vec E\cdot d\vec l,\quad \vec E=-\nabla V$</div>
         <div class="formula"><span class="lbl">Superpozycja — SKALARNA</span>$V=\displaystyle\sum_i\dfrac{q_i}{4\pi\varepsilon_0 r_i}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$W$ — praca przeniesienia ładunku [J]</li><li>$q$ — przenoszony ładunek [C]</li><li>$\vec E$ — pole elektryczne [V/m]</li><li>$d\vec l$ — element drogi [m]</li><li>$E_p$ — energia potencjalna [J]</li><li>$r$ — odległość ładunków [m]</li><li>$V$ — potencjał = energia na ładunek [V=J/C]</li><li>$\nabla V$ — gradient potencjału (kierunek wzrostu $V$)</li><li>$\varepsilon_0$ — przenikalność próżni</li></ul></details>
         <p class="why">Niebieskie okręgi to <b>ekwipotencjały</b> ($V$=const), zielone linie to pole. Zawsze ⊥.
         Potencjał to skalar — dodaje się prościej niż wektory.</p>
       </div>
@@ -217,6 +231,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Pojemność i energia</span>$C=\dfrac{Q}{\Delta V}=\varepsilon_r\varepsilon_0\dfrac{S}{d},\qquad W=\dfrac{Q^2}{2C}=\dfrac{CU^2}{2}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$C$ — pojemność [F]</li><li>$Q$ — ładunek na okładce [C]</li><li>$\Delta V$ — napięcie między okładkami [V]</li><li>$S$ — pole powierzchni okładki [m²]</li><li>$d$ — odległość okładek [m]</li><li>$\varepsilon_0$ — przenikalność próżni; $\varepsilon_r$ — wzgl. przenikalność dielektryka (bez jedn.)</li><li>$W$ — energia kondensatora [J]; $u$ — gęstość energii pola [J/m³]</li><li>$E$ — pole między okładkami [V/m]</li></ul></details>
         <p class="why">Suwak $\varepsilon_r$ zwiększa polaryzację: na powierzchniach dielektryka rośnie ładunek
         związany (− przy „+"), który osłabia pole. Strzałki pola robią się krótsze: $E=E_0/\varepsilon_r$.</p>
         <div class="warn">Zawsze powiedz, co stałe: izolowany ($Q$=const) → $W\downarrow$; podłączony ($U$=const) → $Q\uparrow$.</div>
@@ -240,6 +255,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Wektory i Gauss w ośrodku</span>$\vec D=\varepsilon_r\varepsilon_0\vec E,\qquad \oint\vec D\cdot d\vec S=Q_{sw}$</div>
         <div class="formula"><span class="lbl">Warunki brzegowe</span>$E_{1t}=E_{2t},\qquad D_{2n}-D_{1n}=\sigma_{sw}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec E$ — pole elektryczne [V/m]</li><li>$\vec P$ — polaryzacja (gęstość dipoli) [C/m²]</li><li>$\vec D$ — indukcja elektryczna [C/m²]</li><li>$\chi_e$ — podatność elektryczna (bez jedn.)</li><li>$\varepsilon_r$ — wzgl. przenikalność dielektryka</li><li>$Q_{sw}$, $\sigma_{sw}$ — ładunek swobodny i jego gęstość pow. [C], [C/m²]</li><li>$E_t$, $D_n$ — składowa styczna $E$, normalna $D$</li></ul></details>
         <p class="why">Linia pola <b>załamuje się</b> na granicy dwóch ośrodków (jak światło). Składowa styczna $E$
         jest ciągła, więc kąt zmienia się wg $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\varepsilon_1}{\varepsilon_2}$.</p>
       </div>
@@ -261,6 +277,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Mikroskopowe prawo Ohma</span>$\vec j=nq\vec v_d=\sigma\vec E,\qquad \sigma=nq\mu=\dfrac{nq^2\tau}{m}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec j$ — gęstość prądu [A/m²]</li><li>$n$ — koncentracja nośników [1/m³]</li><li>$q$ — ładunek nośnika [C]</li><li>$\vec v_d$ — prędkość dryfu [m/s]</li><li>$\sigma$ — przewodnictwo właściwe [S/m] (tu: nie ładunek!)</li><li>$\vec E$ — pole elektryczne [V/m]</li><li>$\mu$ — ruchliwość nośników [m²/(V·s)]</li><li>$\tau$ — średni czas między zderzeniami [s]</li><li>$m$ — masa nośnika [kg]</li></ul></details>
         <p class="why">Elektron leci <b>zygzakiem</b> (zderzenia), a pole nakłada powolny dryf w prawo. Suwak „napięcie"
         zwiększa pole → szybszy dryf → większy prąd. Zderzenia = opór.</p>
         <div class="key"><b>Klucz:</b> $v_d$ stała, bo rozpędzanie polem równoważy strata pędu w zderzeniach.</div>
@@ -284,6 +301,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Kirchhoff I i II</span>$\sum I_{węzeł}=0,\qquad \sum\varepsilon-\sum IR=0$</div>
         <div class="formula"><span class="lbl">Równanie ciągłości</span>$\nabla\cdot\vec j=-\dfrac{\partial\rho}{\partial t}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\sum I$ — suma prądów w węźle (wpływ − wypływ)</li><li>$\varepsilon$ — SEM źródła [V]</li><li>$I$ — prąd [A]; $R$ — opór [Ω]</li><li>$\vec j$ — gęstość prądu [A/m²]</li><li>$\rho$ — gęstość ładunku [C/m³]</li><li>$\nabla\cdot\vec j$ — dywergencja prądu (wypływ z punktu)</li></ul></details>
         <p class="why">W węźle ile prądu wpływa, tyle wypływa: $I_1=I_2+I_3$ — ładunek się nie gromadzi
         (zachowanie ładunku). Pokręć podziałem prądu i zobacz, że suma na wyjściu = wejście.</p>
         <div class="key"><b>Przyrządy:</b> amperomierz szeregowo (mały R), woltomierz równolegle (duży R).</div>
@@ -306,6 +324,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Ładowanie / rozładowanie</span>$q=q_0(1-e^{-t/RC}),\qquad q=q_0e^{-t/RC}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$q$ — chwilowy ładunek kondensatora [C]; $q_0$ — początkowy</li><li>$t$ — czas [s]; $e$ — liczba Eulera ($\approx2{,}72$)</li><li>$R$ — opór [Ω]; $C$ — pojemność [F]</li><li>$\tau=RC$ — stała czasowa [s]</li></ul></details>
         <p class="why">Po czasie $\tau=RC$ ładunek osiąga ~63% (ładowanie) albo spada do 37% (rozładowanie).
         Pokręć $R$ i $C$ — krzywa się rozciąga. Kondensator wypełnia się w tempie krzywej.</p>
       </div>
@@ -330,6 +349,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Opór(T), ciepło Joule'a</span>$\rho_{met}=\rho_0(1+\alpha\Delta T),\qquad P=I^2R$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\rho$ — opór właściwy [Ω·m]; $\rho_0$ — w temp. odniesienia</li><li>$\alpha$ — temperaturowy współczynnik oporu [1/K]</li><li>$\Delta T$ — zmiana temperatury [K]</li><li>$P$ — moc / ciepło Joule'a [W]; $I$ — prąd [A]; $R$ — opór [Ω]</li></ul></details>
         <p class="why">Przesuń suwak temperatury. <b>Metal</b> (niebieski): więcej drgań sieci → krótszy $\tau$ → $\rho\uparrow$.
         <b>Półprzewodnik</b> (różowy): więcej elektronów przez przerwę → $\rho\downarrow$ (wykładniczo).</p>
         <div class="key"><b>Termoelektryka:</b> Seebeck (ΔT→SEM, termopara), Peltier (prąd→chłodzenie).</div>
@@ -355,6 +375,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Biot-Savart / Ampère</span>$d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2},\qquad \oint\vec B\cdot d\vec l=\mu_0 I_{obj}$</div>
         <div class="formula"><span class="lbl">Gotowce</span>$B_{przewód}=\dfrac{\mu_0 I}{2\pi r},\quad B_{środek pętli}=\dfrac{\mu_0 I}{2R}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$d\vec B$ — przyczynek pola od kawałka przewodu [T]</li><li>$I$ — prąd [A]</li><li>$d\vec l$ — element przewodu (kierunek = prąd) [m]</li><li>$\hat r$ — wektor jednostkowy do punktu; $r$ — odległość [m]</li><li>$\mu_0$ — przenikalność magn. próżni, $4\pi\cdot10^{-7}$ T·m/A</li><li>$I_{obj}$ — prąd objęty pętlą [A]; $R$ — promień pętli [m]</li></ul></details>
         <p class="why">Pole owija się wokół przewodu (reguła prawej dłoni). Suwak zmienia prąd $I$ — szybsze i gęstsze
         pierścienie. Zmień kierunek — $\vec B$ obraca się w drugą stronę.</p>
       </div>
@@ -377,6 +398,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Lorentz / Hall</span>$\vec F=q(\vec E+\vec v\times\vec B),\qquad U_H=\dfrac{IB}{nqd}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec F$ — siła [N]; $q$ — ładunek [C]</li><li>$\vec E$ — pole elektr. [V/m]; $\vec B$ — pole magn. [T]</li><li>$\vec v$ — prędkość [m/s]; $v_d$ — prędkość dryfu</li><li>$U_H$ — napięcie Halla [V]; $E_H$ — pole Halla [V/m]</li><li>$I$ — prąd [A]; $n$ — koncentracja nośników [1/m³]; $d$ — grubość płytki [m]</li></ul></details>
         <p class="why">$\vec B$ wchodzi w ekran (⊗). Nośniki prądu są spychane w bok i gromadzą się na krawędzi,
         aż <b>poprzeczne pole $E_H$</b> zrównoważy siłę magnetyczną. Suwak zmienia $B$ → silniejsze spychanie.</p>
         <div class="key"><b>Po co:</b> Hall zdradza znak i koncentrację nośników; pomiar pola $B$.</div>
@@ -400,6 +422,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Częstość cyklotronowa / promień</span>$\omega_c=\dfrac{qB}{m}\ (\text{niezależna od }v),\qquad r=\dfrac{mv}{qB}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\omega_c$ — częstość cyklotronowa [rad/s]</li><li>$q$ — ładunek [C]; $m$ — masa cząstki [kg]</li><li>$B$ — pole magn. [T]; $E$ — pole elektr. [V/m]</li><li>$v$ — prędkość [m/s]; $r$ — promień toru [m]</li></ul></details>
         <p class="why">Cząstka krąży w polu $\vec B$, a napięcie między duantami rozpędza ją przy każdym przejściu →
         <b>tor spiralny</b>, energia rośnie. Bo $\omega_c$ nie zależy od $v$, rytm rozpędzania pasuje cały czas.</p>
         <div class="key"><b>Selektor prędkości:</b> $v=E/B$ przepuszcza tylko jedną prędkość. <b>Spektrometr:</b> $r\propto m$.</div>
@@ -423,6 +446,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Faraday / Lenz</span>$\varepsilon=-\dfrac{d\Phi_B}{dt},\qquad \nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\varepsilon$ — SEM indukowana [V]</li><li>$\Phi_B$ — strumień magnetyczny [Wb]</li><li>$d\Phi_B/dt$ — szybkość zmiany strumienia</li><li>znak „−" — reguła Lenza (przeciwdziała zmianie)</li><li>$\vec B$ — pole magn. [T]; $\nabla\times\vec E$ — rotacja (wirowość $E$)</li></ul></details>
         <p class="why">Magnes porusza się w pętli. Strzałka prądu i wskazówka „galwanometru" reagują na
         <b>prędkość zmiany</b> strumienia. Stoi → brak prądu. Znaczenie: zmienne $\vec B$ tworzy wirowe $\vec E$.</p>
         <div class="key"><b>3 źródła SEM:</b> zmiana $B$, zmiana $S$ ($\varepsilon=BLv$), zmiana kąta (prądnica).</div>
@@ -445,6 +469,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Samoindukcja, energia, transformator</span>$\varepsilon=-L\dfrac{dI}{dt},\quad E_L=\tfrac12 LI^2,\quad \dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$L$ — indukcyjność własna [H]</li><li>$dI/dt$ — szybkość zmiany prądu [A/s]</li><li>$\Phi$ — strumień [Wb]; $M$ — indukcyjność wzajemna [H]</li><li>$E_L$ — energia cewki [J]; $u=B^2/2\mu_0$ — gęstość energii [J/m³]</li><li>$N_1,N_2$ — liczby zwojów; $U_1,U_2$ — napięcia [V]</li></ul></details>
         <p class="why">Zmienny prąd w uzwojeniu pierwotnym → zmienny strumień w rdzeniu → SEM we wtórnym.
         Suwak zmienia stosunek zwojów $N_2/N_1$ → amplituda napięcia wyjściowego rośnie/maleje.</p>
         <div class="key"><b>Działa tylko na AC</b> — potrzebny zmienny strumień. Stąd sieć energetyczna jest zmienna.</div>
@@ -468,6 +493,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Narastanie prądu</span>$I(t)=\dfrac{\varepsilon}{R}\big(1-e^{-t/\tau}\big),\qquad \tau=\dfrac{L}{R}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\varepsilon$ — SEM źródła [V]; $I$ — prąd [A]; $I_0$ — początkowy</li><li>$R$ — opór [Ω]; $L$ — indukcyjność [H]</li><li>$t$ — czas [s]; $e$ — liczba Eulera</li><li>$\tau=L/R$ — stała czasowa [s]</li></ul></details>
         <p class="why">Na początku cewka jak <b>przerwa</b> ($I=0$), na końcu jak <b>zwarcie</b> (pełny prąd $\varepsilon/R$).
         Pokręć $L$ i $R$: większe $L$ → wolniej. Po $\tau$ prąd osiąga ~63% wartości końcowej.</p>
       </div>
@@ -492,6 +518,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Impedancja, rezonans</span>$Z=R+i\Big(\omega L-\dfrac{1}{\omega C}\Big),\qquad \omega_0=\dfrac{1}{\sqrt{LC}}$</div>
         <div class="formula"><span class="lbl">Moc</span>$P=U_{sk}I_{sk}\cos\varphi\ (\text{czynna}),\qquad Q=U_{sk}I_{sk}\sin\varphi\ (\text{bierna})$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$Z$ — impedancja (zespolony opór) [Ω]; $R$ — opór [Ω]; $i$ — jedn. urojona</li><li>$\omega$ — pulsacja [rad/s]; $\omega_0$ — pulsacja rezonansowa</li><li>$\omega L$, $1/\omega C$ — reaktancje $X_L$, $X_C$ [Ω]</li><li>$L$ — indukcyjność [H]; $C$ — pojemność [F]</li><li>$\varphi$ — przesunięcie fazowe; $\cos\varphi$ — współczynnik mocy</li><li>$U_{sk},I_{sk}$ — wartości skuteczne [V],[A]; $P$ — moc czynna [W]; $Q$ — bierna [var]</li></ul></details>
         <p class="why">Krzywa pokazuje prąd $I(\omega)$ — ostry <b>pik w rezonansie</b> $\omega_0$. Pokręć $L$, $C$:
         pik się przesuwa. W rezonansie $\varphi=0$ — cała moc czynna.</p>
       </div>
@@ -517,6 +544,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Magnetyzacja</span>$\vec B=\mu_0(\vec H+\vec M),\quad \vec M=\chi_m\vec H,\quad \mu_r=1+\chi_m$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec B$ — pole magn. (indukcja) [T]; $\vec H$ — natężenie pola [A/m]</li><li>$\vec M$ — magnetyzacja (gęstość momentów) [A/m]</li><li>$\chi_m$ — podatność magnetyczna (bez jedn.; znak = typ materiału)</li><li>$\mu_r=1+\chi_m$ — wzgl. przenikalność magnetyczna</li><li>$\mu_0$ — przenikalność magn. próżni</li></ul></details>
         <p class="why">Przełącz typ i włącz pole (suwak). <b>Para</b>: momenty częściowo ustawiają się z polem (chaos termiczny przeszkadza).
         <b>Ferro</b>: ustawiają się silnie i zgodnie (domeny). <b>Dia</b>: indukują się <b>przeciwnie</b> do pola.</p>
         <div class="key"><b>Nadprzewodnik:</b> efekt Meissnera — całkowicie wypycha $\vec B$ ($\chi=-1$).</div>
@@ -542,6 +570,7 @@ window.MathJax = {
       <div>
         <div class="formula"><span class="lbl">Pola i prawa</span>$\vec B=\mu\vec H,\qquad \oint\vec H\cdot d\vec l=I_{sw},\qquad \oint\vec B\cdot d\vec S=0$</div>
         <div class="formula"><span class="lbl">Warunki brzegowe</span>$B_{1n}=B_{2n},\qquad H_{1t}=H_{2t}\ (\text{bez }K_{sw})$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec B$ — pole magn. [T]; $\vec H$ — natężenie pola [A/m]</li><li>$\mu=\mu_0\mu_r$ — przenikalność ośrodka</li><li>$I_{sw}$ — prąd swobodny objęty pętlą [A]</li><li>$B_{1n},B_{2n}$ — składowe normalne $B$ po obu stronach</li><li>$H_{1t},H_{2t}$ — składowe styczne $H$; $K_{sw}$ — prąd powierzchniowy [A/m]</li></ul></details>
         <p class="why">Linia $\vec B$ <b>załamuje się</b> na granicy ośrodków magnetycznych. Składowa normalna $B$
         jest ciągła (bo $\nabla\cdot\vec B=0$), styczna $H$ ciągła → stąd zmiana kąta.</p>
       </div>
@@ -563,6 +592,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Uogólnione Ampère</span>$\oint\vec B\cdot d\vec l=\mu_0 I+\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\oint\vec B\cdot d\vec l$ — cyrkulacja $B$ po pętli</li><li>$I$ — prąd przewodzenia objęty pętlą [A]</li><li>$\Phi_E$ — strumień pola elektrycznego [V·m]</li><li>$I_d=\varepsilon_0\,d\Phi_E/dt$ — prąd przesunięcia [A] (zmienne $E$, nie ruch ładunku)</li><li>$\mu_0$, $\varepsilon_0$ — stałe próżni</li></ul></details>
         <p class="why">Przy ładowaniu kondensatora między okładkami prąd nie płynie, ale rośnie pole $\vec E$.
         To zmienne $\vec E$ działa jak <b>prąd przesunięcia</b> $I_d=\varepsilon_0\,d\Phi_E/dt$ i wytwarza $\vec B$.</p>
         <div class="key"><b>Znaczenie:</b> zmienne pole elektryczne wytwarza pole magnetyczne — symetria do Faradaya.</div>
@@ -587,6 +617,7 @@ window.MathJax = {
         <div class="formula"><span class="lbl">Cztery równania</span>
           $\nabla\!\cdot\!\vec E=\dfrac{\rho}{\varepsilon_0},\ \ \nabla\!\cdot\!\vec B=0$<br>
           $\nabla\!\times\!\vec E=-\partial_t\vec B,\ \ \nabla\!\times\!\vec B=\mu_0\vec j+\mu_0\varepsilon_0\partial_t\vec E$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$\vec E$ — pole elektr. [V/m]; $\vec B$ — pole magn. [T]</li><li>$\nabla\cdot$ — dywergencja (źródła pola); $\nabla\times$ — rotacja (wirowość)</li><li>$\rho$ — gęstość ładunku [C/m³]; $\vec j$ — gęstość prądu [A/m²]</li><li>$\partial_t$ — pochodna po czasie (jak szybko pole się zmienia)</li><li>$\mu_0$, $\varepsilon_0$ — stałe próżni ($\mu_0\varepsilon_0=1/c^2$)</li></ul></details>
         <p class="why">Gauss (E): ładunki są źródłem $\vec E$. Gauss (B): brak monopoli. Faraday: zmienne $\vec B$ → wirowe $\vec E$.
         Ampère-Maxwell: prąd i zmienne $\vec E$ → $\vec B$. Animacja: zmienne pola <b>napędzają się nawzajem</b>.</p>
         <div class="key"><b>Plus</b> siła Lorentza $\vec F=q(\vec E+\vec v\times\vec B)$ oraz $\mu_0\varepsilon_0=1/c^2$.</div>
@@ -606,6 +637,7 @@ window.MathJax = {
     <div class="card grid2">
       <div>
         <div class="formula"><span class="lbl">Prędkość, energia, Poynting</span>$c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}},\quad u=\varepsilon_0 E^2,\quad \vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$</div>
+        <details class="symbols"><summary>Co znaczą literki</summary><ul><li>$c$ — prędkość światła [m/s]</li><li>$\vec E$, $\vec B$ — pola fali; $\vec k$ — kierunek ruchu fali</li><li>$u$ — gęstość energii fali [J/m³]</li><li>$\vec S$ — wektor Poyntinga (strumień energii) [W/m²]</li><li>$\vec H$ — natężenie pola magn. [A/m]; $\mu_0,\varepsilon_0$ — stałe próżni</li></ul></details>
         <p class="why">$\vec E$ (czerwone) i $\vec B$ (niebieskie) są <b>prostopadłe</b> do siebie i do kierunku ruchu, w fazie.
         Zmienne $\vec E$ tworzy $\vec B$, zmienne $\vec B$ tworzy $\vec E$ — fala sama się napędza, leci w próżni.</p>
         <div class="key"><b>Pointa:</b> $c$ wypadła z równań → światło to fala EM. Energia leci w kierunku $\vec S=\vec E\times\vec H$.</div>
