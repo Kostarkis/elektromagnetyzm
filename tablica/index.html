@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odpowiedź przy tablicy — 22 zagadnienia na żywo</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+  :root{
+    --bg:#0b0e17; --bg2:#121829; --card:#161d33; --card2:#1c2440;
+    --line:#27304d; --txt:#e6ebff; --mut:#97a3c7;
+    --blue:#4da6ff; --green:#4ade80; --mag:#ff5db1; --gold:#fbbf24; --red:#ff6b6b; --cyan:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0e17,#0d1120);color:var(--txt);
+       font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{display:flex;max-width:1500px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:flex-start;height:100vh;width:248px;padding:20px 12px;
+      overflow-y:auto;border-right:1px solid var(--line);background:rgba(11,14,23,.6);backdrop-filter:blur(6px)}
+  nav h2{font-size:14px;letter-spacing:.5px;color:var(--gold);margin:0 0 10px 8px}
+  .navh{font-size:11px;letter-spacing:1px;color:var(--gold);margin:14px 8px 5px;text-transform:uppercase;opacity:.85}
+  nav a{display:block;padding:6px 11px;border-radius:8px;color:var(--mut);font-size:13px;margin-bottom:1px}
+  nav a:hover{background:var(--card);color:var(--txt)}
+  nav a.active{background:var(--card2);color:var(--blue);font-weight:600}
+  main{flex:1;padding:30px clamp(16px,4vw,52px);min-width:0}
+  .hero{background:radial-gradient(1200px 400px at 20% -10%,rgba(77,166,255,.18),transparent),
+        radial-gradient(900px 380px at 90% 0%,rgba(255,93,177,.14),transparent),var(--card);
+        border:1px solid var(--line);border-radius:20px;padding:34px 30px;margin-bottom:34px}
+  .hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,38px);
+           background:linear-gradient(90deg,#7cc4ff,#ff8fcf,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mut);max-width:780px;font-size:16px}
+  .note{margin-top:16px;padding:14px 18px;border-left:3px solid var(--green);background:rgba(74,222,128,.08);border-radius:0 10px 10px 0;color:#cde7d4}
+  .partbar{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+  .partbar h2{font-size:20px;margin:0;color:var(--gold)}
+  .partbar .ln{flex:1;height:1px;background:var(--line)}
+  section{margin-bottom:34px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sec-head .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+                 background:var(--card2);border:1px solid var(--line);flex:none}
+  .sec-head h2{font-size:21px;margin:0}
+  .sub{color:var(--mut);margin:0 0 16px;font-size:14.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1.02fr .98fr;gap:20px}
+  @media(max-width:1080px){.grid2{grid-template-columns:1fr}}
+  @media(max-width:880px){nav{display:none}}
+  .formula{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 15px;margin:9px 0;overflow-x:auto}
+  .formula .lbl{display:block;color:var(--gold);font-size:12px;letter-spacing:.4px;margin-bottom:2px;text-transform:uppercase}
+  .why{color:var(--mut);font-size:14px}
+  .why b{color:var(--txt)}
+  .warn{border-left:3px solid var(--gold);background:rgba(251,191,36,.07);padding:9px 13px;border-radius:0 9px 9px 0;margin:9px 0;font-size:13.5px;color:#f3e2bd}
+  .demo{background:linear-gradient(180deg,#0a0d18,#0c1020);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
+  canvas{max-width:100%;border-radius:10px;background:#080b14;display:block;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;align-items:center;margin-top:11px}
+  .ctrl{display:flex;flex-direction:column;align-items:flex-start;font-size:12px;color:var(--mut);min-width:118px}
+  .ctrl span{margin-bottom:3px}
+  .ctrl .val{color:var(--cyan);font-variant-numeric:tabular-nums}
+  input[type=range]{width:135px;accent-color:var(--blue);cursor:pointer}
+  button.btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:9px;
+             padding:6px 13px;cursor:pointer;font-size:12.5px}
+  button.btn:hover{border-color:var(--blue);color:var(--blue)}
+  button.btn.on{background:var(--blue);color:#04101f;border-color:var(--blue);font-weight:600}
+  .legend{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:9px;font-size:12px;color:var(--mut)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:var(--card2);border:1px solid var(--line);color:var(--cyan)}
+  .key{margin-top:8px;font-size:13px;color:#cde7d4;background:rgba(74,222,128,.07);border-left:3px solid var(--green);padding:8px 12px;border-radius:0 8px 8px 0}
+  .key b{color:#eafff0}
+  footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:24px 0;margin-top:30px;text-align:center}
+  .tag{font-size:11px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav">
+  <h2>🎤 PRZY TABLICY</h2>
+  <a href="#intro">Start</a>
+  <div class="navh">Część A · elektrostatyka, prąd</div>
+  <a href="#a1">A1 · Van de Graaff</a>
+  <a href="#a2">A2 · Coulomb i Gauss</a>
+  <a href="#a3">A3 · Przewodniki, ostrze</a>
+  <a href="#a4">A4 · Praca i potencjał</a>
+  <a href="#a5">A5 · Kondensator</a>
+  <a href="#a6">A6 · Dielektryki, granica</a>
+  <a href="#a7">A7 · Przewodnictwo, dryf</a>
+  <a href="#a8">A8 · Ohm, Kirchhoff</a>
+  <a href="#a9">A9 · Obwody RC</a>
+  <a href="#a10">A10 · Temperatura, Joule</a>
+  <div class="navh">Część B · magnetyzm, fale</div>
+  <a href="#b1">B1 · Biot-Savart, Ampère</a>
+  <a href="#b2">B2 · Lorentz, Hall</a>
+  <a href="#b3">B3 · Cyklotron, spektrometr</a>
+  <a href="#b4">B4 · Faraday, Lenz</a>
+  <a href="#b5">B5 · Transformator</a>
+  <a href="#b6">B6 · Obwody RL</a>
+  <a href="#b7">B7 · RLC, moc</a>
+  <a href="#b8">B8 · Dia/para/ferro</a>
+  <a href="#b9">B9 · Magnetyzm w ośrodku</a>
+  <a href="#b10">B10 · Uogólniony Ampère</a>
+  <a href="#b11">B11 · Maxwell</a>
+  <a href="#b12">B12 · Fala EM</a>
+</nav>
+<main>
+
+  <div class="hero" id="intro">
+    <h1>Odpowiedź przy tablicy — 22 zagadnienia na żywo</h1>
+    <p>Wszystkie zagadnienia z Części A i B zamienione w <b>animacje</b>. Każde ma wzór, <b>znaczenie fizyczne</b>
+       (to, za co klucz daje punkty) i interaktywny rysunek. Pokręć suwakami i zobacz, jak prawo „ożywa".</p>
+    <div class="note">
+      Cześć Bartek 👋 — to towarzysz do <b>odpowiedzi ustnej</b>. Pełne, gotowe scenariusze do każdego punktu masz
+      w plikach <span class="tag">tutoring/07_odpowiedzi_tablica/ODPOWIEDZI_czesc_A.md</span> i
+      <span class="tag">..._czesc_B.md</span>. Tu łapiesz <b>intuicję i obrazek</b>, który możesz narysować na tablicy.
+    </div>
+    <p style="margin-top:14px"><span class="tag">jak grać</span> Mów zawsze: <b>wzór → znaczenie fizyczne → wniosek</b>.
+       Rysuj. Wzory renderują się przez internet (MathJax); animacje działają lokalnie.</p>
+  </div>
+
+  <div class="partbar"><h2>CZĘŚĆ A — elektrostatyka i prąd</h2><div class="ln"></div></div>
+
+  <!-- A1 -->
+  <section id="a1">
+    <div class="sec-head"><div class="ico">⚡</div><h2>A1 · Maszyna elektrostatyczna, Van de Graaff</h2></div>
+    <p class="sub">Mechaniczne przenoszenie ładunku → bardzo wysokie napięcie. Bo ładunek ucieka na <b>zewnętrzną</b> powierzchnię.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Potencjał kopuły / przebicie</span>$V=\dfrac{Q}{4\pi\varepsilon_0 R},\qquad E_{przeb}\approx 3\cdot10^{6}\,\tfrac{\text{V}}{\text{m}}$</div>
+        <p class="why">Taśma wnosi ładunek do wnętrza kopuły. Bo $\vec E=0$ w przewodniku, ładunek
+        <b>natychmiast przechodzi na powierzchnię zewnętrzną</b> → wnętrze znów puste → można dokładać dalej.</p>
+        <div class="key"><b>Pointa:</b> przenoszenie się nie nasyca, bo ładunek zawsze ucieka na zewnątrz. Stąd napięcia rzędu MV.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA1" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Prędkość taśmy <span class="val" id="a1v">1.2</span></span>
+            <input type="range" id="a1Spd" min="0.3" max="2.5" step="0.1" value="1.2"></div>
+          <span class="pill">Q rośnie → V rośnie → iskra</span>
+        </div>
+        <div class="legend"><span><i style="background:var(--red)"></i>ładunek na zewn. powierzchni</span><span><i style="background:var(--gold)"></i>ładunek na taśmie</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A2 -->
+  <section id="a2">
+    <div class="sec-head"><div class="ico">🔴</div><h2>A2 · Prawo Coulomba i prawo Gaussa</h2></div>
+    <p class="sub">Coulomb = prawo bazowe; Gauss = jego przepakowanie pod symetrię. <b>Źródłem $\vec E$ są ładunki.</b></p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Coulomb / Gauss</span>$\vec F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\hat r,\qquad \oint\vec E\cdot d\vec S=\dfrac{Q_{wew}}{\varepsilon_0}$</div>
+        <p class="why">Linie pola wychodzą z „+", wchodzą do „−". Przerywany okrąg to <b>powierzchnia Gaussa</b>:
+        strumień zależy tylko od ładunku w środku, nie od kształtu powierzchni.</p>
+        <div class="warn">Przy symetrii $E$ jest stałe na powierzchni i wychodzi przed całkę: $E\cdot S=Q_{wew}/\varepsilon_0$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA2" width="540" height="300"></canvas>
+        <div class="controls">
+          <button class="btn on" id="a2Sign">Ładunek: +</button>
+          <div class="ctrl"><span>Wartość |q| <span class="val" id="a2qv">2</span></span>
+            <input type="range" id="a2Q" min="1" max="3" step="1" value="2"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>linie pola</span><span><i style="background:var(--green)"></i>powierzchnia Gaussa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A3 -->
+  <section id="a3">
+    <div class="sec-head"><div class="ico">⚡</div><h2>A3 · Przewodniki w równowadze, efekt ostrza</h2></div>
+    <p class="sub">$\vec E=0$ w środku, $V=$const, ładunek na powierzchni, $\vec E\perp$ powierzchni. Na ostrzu — gęsto.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Warunki + efekt ostrza</span>$\vec E_{wewn}=0,\quad E=\dfrac{\sigma}{\varepsilon_0},\quad \sigma\propto\dfrac{1}{R_{krzyw}}$</div>
+        <p class="why">Skoro $V=$const, gęstość $\sigma$ jest <b>największa przy małym promieniu krzywizny</b> (ostrza).
+        Mały $R$ → duże $\sigma$ → ogromne lokalne $E$ → jonizacja powietrza (wiatr elektryczny, piorunochron).</p>
+        <div class="key"><b>Klucz:</b> wiatr to ruch <b>zjonizowanych cząsteczek powietrza</b>, nie elektronów.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA3" width="540" height="300"></canvas>
+        <div class="controls">
+          <button class="btn on" id="a3Field">Pokaż linie pola</button>
+          <span class="pill">gęściej i silniej na ostrzu →</span>
+        </div>
+        <div class="legend"><span><i style="background:var(--red)"></i>ładunek powierzchniowy</span><span><i style="background:var(--green)"></i>pole E (⊥, dłuższe = silniejsze)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A4 -->
+  <section id="a4">
+    <div class="sec-head"><div class="ico">⛰️</div><h2>A4 · Praca, energia potencjalna, potencjał</h2></div>
+    <p class="sub">Pole zachowawcze → istnieje potencjał. Pole „schodzi z górki" $V$, prostopadle do ekwipotencjałów.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Zachowawczość, potencjał</span>$\oint\vec E\cdot d\vec l=0,\quad V=-\!\int\vec E\cdot d\vec l,\quad \vec E=-\nabla V$</div>
+        <div class="formula"><span class="lbl">Superpozycja — SKALARNA</span>$V=\displaystyle\sum_i\dfrac{q_i}{4\pi\varepsilon_0 r_i}$</div>
+        <p class="why">Niebieskie okręgi to <b>ekwipotencjały</b> ($V$=const), zielone linie to pole. Zawsze ⊥.
+        Potencjał to skalar — dodaje się prościej niż wektory.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cA4" width="540" height="300"></canvas>
+        <div class="controls"><button class="btn on" id="a4Sign">Ładunek: +</button></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>linie pola</span><span><i style="background:var(--blue)"></i>ekwipotencjały V=const</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A5 -->
+  <section id="a5">
+    <div class="sec-head"><div class="ico">⊣⊢</div><h2>A5 · Pojemność, energia, dielektryk</h2></div>
+    <p class="sub">$C=Q/\Delta V$ zależy tylko od geometrii i $\varepsilon_r$. Dielektryk osłabia pole, podnosi $C$.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Pojemność i energia</span>$C=\dfrac{Q}{\Delta V}=\varepsilon_r\varepsilon_0\dfrac{S}{d},\qquad W=\dfrac{Q^2}{2C}=\dfrac{CU^2}{2}$</div>
+        <p class="why">Suwak $\varepsilon_r$ zwiększa polaryzację: na powierzchniach dielektryka rośnie ładunek
+        związany (− przy „+"), który osłabia pole. Strzałki pola robią się krótsze: $E=E_0/\varepsilon_r$.</p>
+        <div class="warn">Zawsze powiedz, co stałe: izolowany ($Q$=const) → $W\downarrow$; podłączony ($U$=const) → $Q\uparrow$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA5" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Przenikalność εᵣ <span class="val" id="a5ev">1.0</span></span>
+            <input type="range" id="a5Er" min="1" max="5" step="0.1" value="1"></div>
+        </div>
+        <div class="legend"><span id="a5stat" class="pill">pole netto E = E₀/εᵣ, &nbsp; C = εᵣ·C₀</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A6 -->
+  <section id="a6">
+    <div class="sec-head"><div class="ico">▦</div><h2>A6 · Dielektryki w ośrodku, warunki brzegowe</h2></div>
+    <p class="sub">$\vec D$ widzi tylko ładunki swobodne. Na granicy: styczna $E$ ciągła, normalna $D$ skacze o $\sigma_{sw}$.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Wektory i Gauss w ośrodku</span>$\vec D=\varepsilon_r\varepsilon_0\vec E,\qquad \oint\vec D\cdot d\vec S=Q_{sw}$</div>
+        <div class="formula"><span class="lbl">Warunki brzegowe</span>$E_{1t}=E_{2t},\qquad D_{2n}-D_{1n}=\sigma_{sw}$</div>
+        <p class="why">Linia pola <b>załamuje się</b> na granicy dwóch ośrodków (jak światło). Składowa styczna $E$
+        jest ciągła, więc kąt zmienia się wg $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\varepsilon_1}{\varepsilon_2}$.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cA6" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Stosunek ε₂/ε₁ <span class="val" id="a6rv">3.0</span></span>
+            <input type="range" id="a6Ratio" min="0.3" max="5" step="0.1" value="3"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>linia pola</span><span>górny ośrodek ε₁ · dolny ε₂</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A7 -->
+  <section id="a7">
+    <div class="sec-head"><div class="ico">🔌</div><h2>A7 · Przewodnictwo, obraz mikroskopowy</h2></div>
+    <p class="sub">Prąd to <b>dryf</b> na tle chaosu. $v_d$ stała, bo zderzenia odbierają pęd nadawany przez pole.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Mikroskopowe prawo Ohma</span>$\vec j=nq\vec v_d=\sigma\vec E,\qquad \sigma=nq\mu=\dfrac{nq^2\tau}{m}$</div>
+        <p class="why">Elektron leci <b>zygzakiem</b> (zderzenia), a pole nakłada powolny dryf w prawo. Suwak „napięcie"
+        zwiększa pole → szybszy dryf → większy prąd. Zderzenia = opór.</p>
+        <div class="key"><b>Klucz:</b> $v_d$ stała, bo rozpędzanie polem równoważy strata pędu w zderzeniach.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA7" width="540" height="240"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Napięcie U (pole E) <span class="val" id="a7uv">1.0</span></span>
+            <input type="range" id="a7U" min="0" max="2.5" step="0.1" value="1.0"></div>
+          <span class="pill">prąd I ∝ U → <span id="a7iv">1.0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A8 -->
+  <section id="a8">
+    <div class="sec-head"><div class="ico">🔗</div><h2>A8 · Prawo Ohma, prawa Kirchhoffa</h2></div>
+    <p class="sub">Kirchhoff to zachowanie ładunku (węzły) i energii (oczka). Równanie ciągłości — lokalnie.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Kirchhoff I i II</span>$\sum I_{węzeł}=0,\qquad \sum\varepsilon-\sum IR=0$</div>
+        <div class="formula"><span class="lbl">Równanie ciągłości</span>$\nabla\cdot\vec j=-\dfrac{\partial\rho}{\partial t}$</div>
+        <p class="why">W węźle ile prądu wpływa, tyle wypływa: $I_1=I_2+I_3$ — ładunek się nie gromadzi
+        (zachowanie ładunku). Pokręć podziałem prądu i zobacz, że suma na wyjściu = wejście.</p>
+        <div class="key"><b>Przyrządy:</b> amperomierz szeregowo (mały R), woltomierz równolegle (duży R).</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA8" width="540" height="280"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Podział I₂ : I₃ <span class="val" id="a8sv">50%</span></span>
+            <input type="range" id="a8Split" min="0.1" max="0.9" step="0.05" value="0.5"></div>
+          <span class="pill" id="a8stat">I₁ = I₂ + I₃</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A9 -->
+  <section id="a9">
+    <div class="sec-head"><div class="ico">📉</div><h2>A9 · Obwody RC (efekty włączeniowe)</h2></div>
+    <p class="sub">Kondensator ładuje się wykładniczo ze stałą $\tau=RC$. Początek: jak zwarcie. Koniec: jak przerwa.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Ładowanie / rozładowanie</span>$q=q_0(1-e^{-t/RC}),\qquad q=q_0e^{-t/RC}$</div>
+        <p class="why">Po czasie $\tau=RC$ ładunek osiąga ~63% (ładowanie) albo spada do 37% (rozładowanie).
+        Pokręć $R$ i $C$ — krzywa się rozciąga. Kondensator wypełnia się w tempie krzywej.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cA9" width="540" height="290"></canvas>
+        <div class="controls">
+          <button class="btn on" id="a9Mode">Ładowanie</button>
+          <div class="ctrl"><span>R <span class="val" id="a9rv">1.0</span></span>
+            <input type="range" id="a9R" min="0.4" max="2.5" step="0.1" value="1.0"></div>
+          <div class="ctrl"><span>C <span class="val" id="a9cv">1.0</span></span>
+            <input type="range" id="a9C" min="0.4" max="2.5" step="0.1" value="1.0"></div>
+          <span class="pill">τ = RC = <span id="a9tau">1.0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A10 -->
+  <section id="a10">
+    <div class="sec-head"><div class="ico">🌡️</div><h2>A10 · Temperatura, ciepło Joule'a, termoelektryka</h2></div>
+    <p class="sub">Metal: $\rho$ rośnie z $T$ (drgania sieci). Półprzewodnik: $\rho$ maleje (przybywa nośników).</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Opór(T), ciepło Joule'a</span>$\rho_{met}=\rho_0(1+\alpha\Delta T),\qquad P=I^2R$</div>
+        <p class="why">Przesuń suwak temperatury. <b>Metal</b> (niebieski): więcej drgań sieci → krótszy $\tau$ → $\rho\uparrow$.
+        <b>Półprzewodnik</b> (różowy): więcej elektronów przez przerwę → $\rho\downarrow$ (wykładniczo).</p>
+        <div class="key"><b>Termoelektryka:</b> Seebeck (ΔT→SEM, termopara), Peltier (prąd→chłodzenie).</div>
+      </div>
+      <div class="demo">
+        <canvas id="cA10" width="540" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Temperatura T <span class="val" id="a10tv">1.0</span></span>
+            <input type="range" id="a10T" min="0.2" max="2.6" step="0.05" value="1.0"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>metal ρ↑</span><span><i style="background:var(--mag)"></i>półprzewodnik ρ↓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="partbar"><h2>CZĘŚĆ B — magnetyzm i fale</h2><div class="ln"></div></div>
+
+  <!-- B1 -->
+  <section id="b1">
+    <div class="sec-head"><div class="ico">🧲</div><h2>B1 · Prawo Biota-Savarta, prawo Ampère'a</h2></div>
+    <p class="sub">Prąd jest źródłem $\vec B$; pole owija się wokół. Symetria → Ampère, kawałki → Biot-Savart.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Biot-Savart / Ampère</span>$d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2},\qquad \oint\vec B\cdot d\vec l=\mu_0 I_{obj}$</div>
+        <div class="formula"><span class="lbl">Gotowce</span>$B_{przewód}=\dfrac{\mu_0 I}{2\pi r},\quad B_{środek pętli}=\dfrac{\mu_0 I}{2R}$</div>
+        <p class="why">Pole owija się wokół przewodu (reguła prawej dłoni). Suwak zmienia prąd $I$ — szybsze i gęstsze
+        pierścienie. Zmień kierunek — $\vec B$ obraca się w drugą stronę.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cB1" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Prąd I <span class="val" id="b1iv">1.0</span></span>
+            <input type="range" id="b1I" min="0.2" max="2.5" step="0.1" value="1.0"></div>
+          <button class="btn on" id="b1Dir">Kierunek: z ekranu ⊙</button>
+        </div>
+        <div class="legend"><span><i style="background:var(--mag)"></i>linie pola B (zamknięte okręgi)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2 -->
+  <section id="b2">
+    <div class="sec-head"><div class="ico">🌀</div><h2>B2 · Siła Lorentza, efekt Halla</h2></div>
+    <p class="sub">Siła magnetyczna ⊥ do $v$ (nie pracuje). W płytce spycha nośniki na bok → napięcie Halla.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Lorentz / Hall</span>$\vec F=q(\vec E+\vec v\times\vec B),\qquad U_H=\dfrac{IB}{nqd}$</div>
+        <p class="why">$\vec B$ wchodzi w ekran (⊗). Nośniki prądu są spychane w bok i gromadzą się na krawędzi,
+        aż <b>poprzeczne pole $E_H$</b> zrównoważy siłę magnetyczną. Suwak zmienia $B$ → silniejsze spychanie.</p>
+        <div class="key"><b>Po co:</b> Hall zdradza znak i koncentrację nośników; pomiar pola $B$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB2" width="540" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Pole B (⊗) <span class="val" id="b2bv">1.0</span></span>
+            <input type="range" id="b2B" min="0" max="2.5" step="0.1" value="1.0"></div>
+          <span class="pill" id="b2stat">U_H ∝ B</span>
+        </div>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>nośniki prądu →</span><span><i style="background:var(--gold)"></i>pole Halla E_H</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B3 -->
+  <section id="b3">
+    <div class="sec-head"><div class="ico">⚛️</div><h2>B3 · Cyklotron, selektor, spektrometr</h2></div>
+    <p class="sub">Wszystko z $r=mv/qB$. Cyklotron: $\omega_c=qB/m$ niezależne od prędkości!</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Częstość cyklotronowa / promień</span>$\omega_c=\dfrac{qB}{m}\ (\text{niezależna od }v),\qquad r=\dfrac{mv}{qB}$</div>
+        <p class="why">Cząstka krąży w polu $\vec B$, a napięcie między duantami rozpędza ją przy każdym przejściu →
+        <b>tor spiralny</b>, energia rośnie. Bo $\omega_c$ nie zależy od $v$, rytm rozpędzania pasuje cały czas.</p>
+        <div class="key"><b>Selektor prędkości:</b> $v=E/B$ przepuszcza tylko jedną prędkość. <b>Spektrometr:</b> $r\propto m$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB3" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Pole B <span class="val" id="b3bv">1.0</span></span>
+            <input type="range" id="b3B" min="0.5" max="2.5" step="0.05" value="1.0"></div>
+          <span class="pill">większe B → ciaśniejsza spirala</span>
+        </div>
+        <div class="legend"><span>dwie duanty + spirala przyspieszanej cząstki</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B4 -->
+  <section id="b4">
+    <div class="sec-head"><div class="ico">📉</div><h2>B4 · Prawo Faradaya, reguła Lenza</h2></div>
+    <p class="sub">Zmienny strumień $\vec B$ indukuje SEM. Lenz: prąd przeciwdziała zmianie (zachowanie energii).</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Faraday / Lenz</span>$\varepsilon=-\dfrac{d\Phi_B}{dt},\qquad \nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}$</div>
+        <p class="why">Magnes porusza się w pętli. Strzałka prądu i wskazówka „galwanometru" reagują na
+        <b>prędkość zmiany</b> strumienia. Stoi → brak prądu. Znaczenie: zmienne $\vec B$ tworzy wirowe $\vec E$.</p>
+        <div class="key"><b>3 źródła SEM:</b> zmiana $B$, zmiana $S$ ($\varepsilon=BLv$), zmiana kąta (prądnica).</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB4" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Prędkość magnesu <span class="val" id="b4vv">1.2</span></span>
+            <input type="range" id="b4V" min="0" max="2.5" step="0.1" value="1.2"></div>
+          <span class="pill">ε ∝ −dΦ/dt → <span id="b4emf">0.0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B5 -->
+  <section id="b5">
+    <div class="sec-head"><div class="ico">🔁</div><h2>B5 · Indukcja wzajemna, transformator</h2></div>
+    <p class="sub">Cewka ma „bezwładność": $\varepsilon=-L\,dI/dt$. Transformator zmienia napięcie AC zachowując moc.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Samoindukcja, energia, transformator</span>$\varepsilon=-L\dfrac{dI}{dt},\quad E_L=\tfrac12 LI^2,\quad \dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}$</div>
+        <p class="why">Zmienny prąd w uzwojeniu pierwotnym → zmienny strumień w rdzeniu → SEM we wtórnym.
+        Suwak zmienia stosunek zwojów $N_2/N_1$ → amplituda napięcia wyjściowego rośnie/maleje.</p>
+        <div class="key"><b>Działa tylko na AC</b> — potrzebny zmienny strumień. Stąd sieć energetyczna jest zmienna.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB5" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Stosunek N₂/N₁ <span class="val" id="b5nv">2.0</span></span>
+            <input type="range" id="b5N" min="0.3" max="3" step="0.1" value="2.0"></div>
+          <span class="pill" id="b5stat">U₂ = (N₂/N₁)·U₁</span>
+        </div>
+        <div class="legend"><span><i style="background:var(--gold)"></i>napięcie pierwotne</span><span><i style="background:var(--cyan)"></i>napięcie wtórne</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B6 -->
+  <section id="b6">
+    <div class="sec-head"><div class="ico">📈</div><h2>B6 · Obwody RL (efekty włączeniowe)</h2></div>
+    <p class="sub">Cewka opóźnia narastanie prądu (samoindukcja). Stała $\tau=L/R$. Analog RC, ale dla prądu.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Narastanie prądu</span>$I(t)=\dfrac{\varepsilon}{R}\big(1-e^{-t/\tau}\big),\qquad \tau=\dfrac{L}{R}$</div>
+        <p class="why">Na początku cewka jak <b>przerwa</b> ($I=0$), na końcu jak <b>zwarcie</b> (pełny prąd $\varepsilon/R$).
+        Pokręć $L$ i $R$: większe $L$ → wolniej. Po $\tau$ prąd osiąga ~63% wartości końcowej.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cB6" width="540" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>L <span class="val" id="b6lv">1.0</span></span>
+            <input type="range" id="b6L" min="0.4" max="2.5" step="0.1" value="1.0"></div>
+          <div class="ctrl"><span>R <span class="val" id="b6rv">1.0</span></span>
+            <input type="range" id="b6R" min="0.4" max="2.5" step="0.1" value="1.0"></div>
+          <span class="pill">τ = L/R = <span id="b6tau">1.0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B7 -->
+  <section id="b7">
+    <div class="sec-head"><div class="ico">〜</div><h2>B7 · Rezonansowy RLC, moc czynna i bierna</h2></div>
+    <p class="sub">W rezonansie $X_L=X_C$ → obwód czysto oporowy, prąd maksymalny. Moc bierna krąży między L i C.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Impedancja, rezonans</span>$Z=R+i\Big(\omega L-\dfrac{1}{\omega C}\Big),\qquad \omega_0=\dfrac{1}{\sqrt{LC}}$</div>
+        <div class="formula"><span class="lbl">Moc</span>$P=U_{sk}I_{sk}\cos\varphi\ (\text{czynna}),\qquad Q=U_{sk}I_{sk}\sin\varphi\ (\text{bierna})$</div>
+        <p class="why">Krzywa pokazuje prąd $I(\omega)$ — ostry <b>pik w rezonansie</b> $\omega_0$. Pokręć $L$, $C$:
+        pik się przesuwa. W rezonansie $\varphi=0$ — cała moc czynna.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cB7" width="540" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Częstość ω <span class="val" id="b7wv">1.0</span></span>
+            <input type="range" id="b7w" min="0.2" max="3" step="0.02" value="1.0"></div>
+          <div class="ctrl"><span>L <span class="val" id="b7lv">1.0</span></span>
+            <input type="range" id="b7L" min="0.3" max="2.5" step="0.05" value="1.0"></div>
+          <div class="ctrl"><span>C <span class="val" id="b7cv">1.0</span></span>
+            <input type="range" id="b7C" min="0.3" max="2.5" step="0.05" value="1.0"></div>
+          <span class="pill" id="b7stat">φ = 0° (oporowy)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B8 -->
+  <section id="b8">
+    <div class="sec-head"><div class="ico">🧭</div><h2>B8 · Dia-, para-, ferromagnetyki, nadprzewodniki</h2></div>
+    <p class="sub">Różnią się reakcją momentów na pole. Dia: indukuje przeciwny. Para: porządkuje. Ferro: samo się porządkuje.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Magnetyzacja</span>$\vec B=\mu_0(\vec H+\vec M),\quad \vec M=\chi_m\vec H,\quad \mu_r=1+\chi_m$</div>
+        <p class="why">Przełącz typ i włącz pole (suwak). <b>Para</b>: momenty częściowo ustawiają się z polem (chaos termiczny przeszkadza).
+        <b>Ferro</b>: ustawiają się silnie i zgodnie (domeny). <b>Dia</b>: indukują się <b>przeciwnie</b> do pola.</p>
+        <div class="key"><b>Nadprzewodnik:</b> efekt Meissnera — całkowicie wypycha $\vec B$ ($\chi=-1$).</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB8" width="540" height="290"></canvas>
+        <div class="controls">
+          <button class="btn on" data-mag="para">Paramagnetyk</button>
+          <button class="btn" data-mag="ferro">Ferromagnetyk</button>
+          <button class="btn" data-mag="dia">Diamagnetyk</button>
+          <div class="ctrl"><span>Pole zewn. H <span class="val" id="b8hv">1.0</span></span>
+            <input type="range" id="b8B" min="0" max="2" step="0.1" value="1.0"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B9 -->
+  <section id="b9">
+    <div class="sec-head"><div class="ico">🔀</div><h2>B9 · Magnetostatyka w ośrodku, warunki brzegowe</h2></div>
+    <p class="sub">$\vec H$ widzi tylko prądy swobodne (analog $\vec D$). Na granicy: normalna $B$ ciągła, styczna $H$ ciągła.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Pola i prawa</span>$\vec B=\mu\vec H,\qquad \oint\vec H\cdot d\vec l=I_{sw},\qquad \oint\vec B\cdot d\vec S=0$</div>
+        <div class="formula"><span class="lbl">Warunki brzegowe</span>$B_{1n}=B_{2n},\qquad H_{1t}=H_{2t}\ (\text{bez }K_{sw})$</div>
+        <p class="why">Linia $\vec B$ <b>załamuje się</b> na granicy ośrodków magnetycznych. Składowa normalna $B$
+        jest ciągła (bo $\nabla\cdot\vec B=0$), styczna $H$ ciągła → stąd zmiana kąta.</p>
+      </div>
+      <div class="demo">
+        <canvas id="cB9" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Stosunek μ₂/μ₁ <span class="val" id="b9rv">3.0</span></span>
+            <input type="range" id="b9Ratio" min="0.3" max="5" step="0.1" value="3"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--mag)"></i>linia pola B</span><span>górny ośrodek μ₁ · dolny μ₂</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B10 -->
+  <section id="b10">
+    <div class="sec-head"><div class="ico">⊞</div><h2>B10 · Uogólnione prawo Ampère'a</h2></div>
+    <p class="sub">Maxwell dodał prąd przesunięcia: zmienne $\vec E$ wytwarza $\vec B$. Inaczej Ampère jest sprzeczny.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Uogólnione Ampère</span>$\oint\vec B\cdot d\vec l=\mu_0 I+\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$</div>
+        <p class="why">Przy ładowaniu kondensatora między okładkami prąd nie płynie, ale rośnie pole $\vec E$.
+        To zmienne $\vec E$ działa jak <b>prąd przesunięcia</b> $I_d=\varepsilon_0\,d\Phi_E/dt$ i wytwarza $\vec B$.</p>
+        <div class="key"><b>Znaczenie:</b> zmienne pole elektryczne wytwarza pole magnetyczne — symetria do Faradaya.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB10" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Prąd ładowania I <span class="val" id="b10iv">1.0</span></span>
+            <input type="range" id="b10I" min="0.2" max="2.5" step="0.1" value="1.0"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>prąd w drucie</span><span><i style="background:var(--red)"></i>rosnące E (prąd przesunięcia)</span><span><i style="background:var(--mag)"></i>pole B</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 -->
+  <section id="b11">
+    <div class="sec-head"><div class="ico">🌐</div><h2>B11 · Równania Maxwella</h2></div>
+    <p class="sub">Dwa o źródłach ($\nabla\cdot$), dwa o sprzężeniu ($\nabla\times$). Razem: pełna elektrodynamika.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Cztery równania</span>
+          $\nabla\!\cdot\!\vec E=\dfrac{\rho}{\varepsilon_0},\ \ \nabla\!\cdot\!\vec B=0$<br>
+          $\nabla\!\times\!\vec E=-\partial_t\vec B,\ \ \nabla\!\times\!\vec B=\mu_0\vec j+\mu_0\varepsilon_0\partial_t\vec E$</div>
+        <p class="why">Gauss (E): ładunki są źródłem $\vec E$. Gauss (B): brak monopoli. Faraday: zmienne $\vec B$ → wirowe $\vec E$.
+        Ampère-Maxwell: prąd i zmienne $\vec E$ → $\vec B$. Animacja: zmienne pola <b>napędzają się nawzajem</b>.</p>
+        <div class="key"><b>Plus</b> siła Lorentza $\vec F=q(\vec E+\vec v\times\vec B)$ oraz $\mu_0\varepsilon_0=1/c^2$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB11" width="540" height="290"></canvas>
+        <div class="controls"><span class="pill">∂B/∂t tworzy E &nbsp;↔&nbsp; ∂E/∂t tworzy B</span></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>pole E</span><span><i style="background:var(--blue)"></i>pole B</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B12 -->
+  <section id="b12">
+    <div class="sec-head"><div class="ico">🌊</div><h2>B12 · Fale EM, energia fali</h2></div>
+    <p class="sub">Z Maxwella wypada równanie falowe z prędkością $c$. $\vec E\perp\vec B\perp\vec k$; energia w $\vec S=\vec E\times\vec H$.</p>
+    <div class="card grid2">
+      <div>
+        <div class="formula"><span class="lbl">Prędkość, energia, Poynting</span>$c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}},\quad u=\varepsilon_0 E^2,\quad \vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$</div>
+        <p class="why">$\vec E$ (czerwone) i $\vec B$ (niebieskie) są <b>prostopadłe</b> do siebie i do kierunku ruchu, w fazie.
+        Zmienne $\vec E$ tworzy $\vec B$, zmienne $\vec B$ tworzy $\vec E$ — fala sama się napędza, leci w próżni.</p>
+        <div class="key"><b>Pointa:</b> $c$ wypadła z równań → światło to fala EM. Energia leci w kierunku $\vec S=\vec E\times\vec H$.</div>
+      </div>
+      <div class="demo">
+        <canvas id="cB12" width="540" height="300"></canvas>
+        <div class="controls">
+          <div class="ctrl"><span>Częstotliwość <span class="val" id="b12fv">1.0</span></span>
+            <input type="range" id="b12f" min="0.4" max="2.5" step="0.1" value="1.0"></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--red)"></i>pole E</span>
+          <span><i style="background:var(--blue)"></i>pole B</span>
+          <span><i style="background:var(--gold)"></i>kierunek ruchu (E×B)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Zrobione dla Bartka · animacje schematyczne (jednostki umowne), służą intuicji · pełne odpowiedzi w
+    <span class="tag">tutoring/07_odpowiedzi_tablica/</span> · powodzenia przy tablicy ⚡
+  </footer>
+</main>
+</div>
+
+<script>
+/* ====================== silnik animacji ====================== */
+const demos = [];
+function register(d){ demos.push(d); return d; }
+let _last = 0;
+function tick(t){
+  const dt = Math.min(0.05, (t - _last) / 1000) || 0; _last = t;
+  for (const d of demos){ if (d.active){ try{ d.update(dt, t/1000); }catch(e){} } }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ const d = e.target._demo; if(d) d.active = e.isIntersecting; });
+},{threshold:0.04});
+
+function arrow(ctx,x,y,dx,dy,col,w){
+  ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=w||1.5;
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx,y+dy); ctx.stroke();
+  const a=Math.atan2(dy,dx), h=5+(w||1.5);
+  ctx.beginPath(); ctx.moveTo(x+dx,y+dy);
+  ctx.lineTo(x+dx-h*Math.cos(a-0.4),y+dy-h*Math.sin(a-0.4));
+  ctx.lineTo(x+dx-h*Math.cos(a+0.4),y+dy-h*Math.sin(a+0.4));
+  ctx.closePath(); ctx.fill();
+}
+function fade(ctx,w,h,a){ ctx.fillStyle='rgba(8,11,20,'+a+')'; ctx.fillRect(0,0,w,h); }
+function clr(ctx,w,h){ ctx.fillStyle='#080b14'; ctx.fillRect(0,0,w,h); }
+
+/* ===== A1 · VAN DE GRAAFF ===== */
+(function(){
+  const cv=document.getElementById('cA1');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let spd=1.2,Q=0,sparkT=0;
+  const bx=W/2,topY=82,domeR=48,botY=H-44,beltW=24;
+  const ch=[];for(let i=0;i<7;i++)ch.push(i/7);
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);
+    ctx.fillStyle='rgba(40,48,77,0.5)';ctx.fillRect(bx-beltW/2,topY,beltW,botY-topY);
+    ctx.strokeStyle='#6678a8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,botY,9,0,7);ctx.stroke();
+    ctx.fillStyle='#ffd27a';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText('+ źródło',bx,botY+22);
+    Q=Math.min(1,Q+dt*spd*0.14);
+    const g=Q;
+    ctx.fillStyle='rgba(124,196,255,'+(0.12+g*0.5)+')';ctx.beginPath();ctx.arc(bx,topY,domeR,0,7);ctx.fill();
+    ctx.strokeStyle='#7cc4ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,topY,domeR,0,7);ctx.stroke();
+    const np=Math.round(4+g*11);
+    ctx.fillStyle='#ff6b6b';ctx.font='bold 12px sans-serif';
+    for(let i=0;i<np;i++){const a=i/np*6.2831;ctx.fillText('+',bx+Math.cos(a)*(domeR+8),topY+Math.sin(a)*(domeR+8)+4);}
+    ctx.fillStyle='#ffd27a';ctx.font='bold 13px sans-serif';
+    for(let i=0;i<ch.length;i++){ch[i]+=dt*spd*0.28;if(ch[i]>1)ch[i]-=1;const y=botY-ch[i]*(botY-topY-domeR);ctx.fillText('+',bx-beltW/2-7,y+4);}
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.fillText('V = Q/4πε₀R',bx,topY-domeR-12);
+    ctx.fillStyle='#22d3ee';ctx.fillText('Q ≈ '+(Q*100|0)+'%',bx,H-12);
+    sparkT-=dt;
+    if(Q>=0.999&&sparkT<=0){sparkT=0.45;}
+    if(sparkT>0.2){ctx.strokeStyle='#fff';ctx.lineWidth=1.4;
+      for(let k=0;k<4;k++){let x=bx+(Math.random()-0.5)*16,y=topY+domeR;ctx.beginPath();ctx.moveTo(x,y);
+        for(let s=0;s<5;s++){x+=(Math.random()-0.5)*20;y+=9;ctx.lineTo(x,y);}ctx.stroke();}
+      if(sparkT<=dt*2)Q=0.5;
+    }
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a1Spd'),v=document.getElementById('a1v');
+  if(s)s.oninput=()=>{spd=+s.value;v.textContent=spd.toFixed(1);};
+})();
+
+/* ===== A2 · COULOMB / GAUSS ===== */
+(function(){
+  const cv=document.getElementById('cA2');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let sign=1,q=2,phase=0;const Rs=92;
+  const N=()=>Math.max(6,q*8);
+  const d=register({active:false,update(dt){
+    phase+=dt;clr(ctx,W,H);const cx=W/2,cy=H/2;
+    ctx.setLineDash([6,6]);ctx.strokeStyle='#5ef0a0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,Rs,0,7);ctx.stroke();ctx.setLineDash([]);
+    const n=N();
+    for(let i=0;i<n;i++){const a=i/n*6.2831;
+      for(let s=0;s<110;s++){const rr=10+s*2.2+((phase*45)%2.2);const x=cx+Math.cos(a)*rr*sign,y=cy+Math.sin(a)*rr*sign;
+        if(x<0||x>W||y<0||y>H)break;const tt=s/110;ctx.fillStyle='rgba(124,196,255,'+(0.5*(1-tt))+')';ctx.fillRect(x,y,1.8,1.8);}}
+    ctx.fillStyle=sign>0?'#ff6b6b':'#4da6ff';ctx.beginPath();ctx.arc(cx,cy,11,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(sign>0?'+':'−',cx,cy+5);
+    ctx.fillStyle='#5ef0a0';ctx.font='13px sans-serif';ctx.fillText('Φ = q/ε₀  (zależy tylko od q w środku)',cx,cy-Rs-12);
+  }});
+  cv._demo=d;io.observe(cv);
+  const sb=document.getElementById('a2Sign');if(sb)sb.onclick=()=>{sign*=-1;sb.textContent='Ładunek: '+(sign>0?'+':'−');};
+  const qs=document.getElementById('a2Q'),qv=document.getElementById('a2qv');if(qs)qs.oninput=()=>{q=+qs.value;qv.textContent=q;};
+})();
+
+/* ===== A3 · OSTRZE ===== */
+(function(){
+  const cv=document.getElementById('cA3');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let showF=true,phase=0;const cx=W*0.40,cy=H/2,rx=120,ry=78,tipX=W-40;
+  // perimeter points: ellipse + tip on right
+  function perim(){
+    const pts=[];const M=46;
+    for(let i=0;i<M;i++){const a=i/M*6.2831;let x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
+      // pull right side into a tip
+      if(Math.cos(a)>0.55){const k=(Math.cos(a)-0.55)/0.45;x=cx+rx*0.55+(tipX-(cx+rx*0.55))*k;y=cy+Math.sin(a)*ry*(1-k*0.92);}
+      pts.push({x,y,a});}
+    return pts;
+  }
+  const pts=perim();
+  const d=register({active:false,update(dt){
+    phase+=dt;clr(ctx,W,H);
+    // conductor body
+    ctx.beginPath();for(let i=0;i<pts.length;i++){const p=pts[i];if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.closePath();
+    ctx.fillStyle='rgba(40,48,77,0.6)';ctx.fill();ctx.strokeStyle='#6678a8';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('E = 0 w środku',cx-10,cy+4);
+    // charges: denser near tip (where x is large)
+    for(const p of pts){const near=(p.x-cx)/(tipX-cx);const dens=0.2+Math.max(0,near)*1.0;
+      if(Math.random()<dens*0.7){}
+      const show=(p.x>cx+rx*0.5)?(Math.random()<0.9):(Math.random()<0.32);
+      if(show){ctx.fillStyle='#ff6b6b';ctx.font='bold 11px sans-serif';ctx.fillText('+',p.x,p.y+4);}}
+    // field arrows perpendicular(outward); longer near tip
+    if(showF){for(let i=0;i<pts.length;i+=2){const p=pts[i];
+      let nx=p.x-cx,ny=p.y-cy;const m=Math.hypot(nx,ny)||1;nx/=m;ny/=m;
+      const near=Math.max(0,(p.x-cx)/(tipX-cx));const len=10+near*near*40;
+      arrow(ctx,p.x,p.y,nx*len,ny*len,'rgba(94,240,160,'+(0.45+near*0.5)+')',1.4+near*1.5);}
+      // flowing ionization wind at tip
+      for(let k=0;k<14;k++){const r=((phase*60+k*9)%70);ctx.fillStyle='rgba(255,210,120,'+(0.5*(1-r/70))+')';ctx.fillRect(tipX+8+r,cy-3+(Math.random()-0.5)*16,2,2);}
+    }
+    ctx.fillStyle='#fbbf24';ctx.font='11px sans-serif';ctx.fillText('ostrze: σ↑, E↑',tipX-6,cy-40);
+  }});
+  cv._demo=d;io.observe(cv);
+  const b=document.getElementById('a3Field');if(b)b.onclick=()=>{showF=!showF;b.classList.toggle('on',showF);b.textContent=showF?'Pokaż linie pola':'Linie pola: off';};
+})();
+
+/* ===== A4 · POTENCJAL ===== */
+(function(){
+  const cv=document.getElementById('cA4');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let sign=1;const P=[];for(let i=0;i<200;i++)P.push({x:Math.random()*W,y:Math.random()*H,l:Math.random()});
+  const d=register({active:false,update(dt){
+    fade(ctx,W,H,0.16);
+    ctx.strokeStyle='rgba(77,166,255,0.5)';ctx.lineWidth=1.3;
+    for(let k=1;k<=5;k++){ctx.beginPath();ctx.arc(W/2,H/2,k*30,0,7);ctx.stroke();}
+    for(const p of P){let dx=p.x-W/2,dy=p.y-H/2;const r=Math.hypot(dx,dy)+6;
+      p.x+=sign*dx/r*45*dt;p.y+=sign*dy/r*45*dt;p.l-=dt*0.4;
+      ctx.fillStyle='rgba(94,240,160,0.9)';ctx.fillRect(p.x,p.y,2,2);
+      if(p.x<0||p.x>W||p.y<0||p.y>H||p.l<0){p.x=W/2+(Math.random()-0.5)*20;p.y=H/2+(Math.random()-0.5)*20;p.l=Math.random();}}
+    ctx.fillStyle=sign>0?'#ff6b6b':'#4da6ff';ctx.beginPath();ctx.arc(W/2,H/2,10,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(sign>0?'+':'−',W/2,H/2+5);
+  }});
+  cv._demo=d;io.observe(cv);
+  const b=document.getElementById('a4Sign');if(b)b.onclick=()=>{sign*=-1;b.textContent='Ładunek: '+(sign>0?'+':'−');ctx.clearRect(0,0,W,H);};
+})();
+
+/* ===== A5 · KONDENSATOR + DIELEKTRYK ===== */
+(function(){
+  const cv=document.getElementById('cA5');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let er=1;
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);const topY=58,botY=H-58,L=W*0.7,x0=(W-L)/2;
+    ctx.fillStyle='#ff6b6b';ctx.fillRect(x0,topY-10,L,10);ctx.fillStyle='#4da6ff';ctx.fillRect(x0,botY,L,10);
+    ctx.fillStyle='#ff6b6b';ctx.font='12px sans-serif';ctx.textAlign='center';
+    for(let i=0;i<7;i++)ctx.fillText('+',x0+L*(i+.5)/7,topY-14);
+    ctx.fillStyle='#4da6ff';for(let i=0;i<7;i++)ctx.fillText('−',x0+L*(i+.5)/7,botY+22);
+    if(er>1.02){ctx.fillStyle='rgba(251,191,36,'+(0.05+0.04*er)+')';ctx.fillRect(x0,topY,L,botY-topY);
+      ctx.fillStyle='rgba(255,210,120,0.9)';ctx.font='11px sans-serif';
+      for(let i=0;i<7;i++){ctx.fillText('−',x0+L*(i+.5)/7,topY+12);ctx.fillText('+',x0+L*(i+.5)/7,botY-4);}}
+    const e=1/er;
+    for(let i=0;i<7;i++){const x=x0+L*(i+.5)/7;arrow(ctx,x,topY+16,0,(botY-topY-30)*e,'#5ef0a0',2);}
+    const st=document.getElementById('a5stat');if(st)st.textContent='pole E = E₀/εᵣ = '+e.toFixed(2)+'·E₀,  C = '+er.toFixed(1)+'·C₀';
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a5Er'),v=document.getElementById('a5ev');if(s)s.oninput=()=>{er=+s.value;v.textContent=er.toFixed(1);};
+})();
+
+/* ===== A6 · GRANICA DIELEKTRYKÓW ===== */
+(function(){
+  const cv=document.getElementById('cA6');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let ratio=3;const my=H/2;
+  function drawRefr(ratio){
+    clr(ctx,W,H);
+    ctx.fillStyle='rgba(77,166,255,0.05)';ctx.fillRect(0,0,W,my);
+    ctx.fillStyle='rgba(251,191,36,0.06)';ctx.fillRect(0,my,W,H-my);
+    ctx.strokeStyle='#6678a8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,my);ctx.lineTo(W,my);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.textAlign='left';
+    ctx.fillText('ε₁ (górny)',12,24);ctx.fillText('ε₂ = '+ratio.toFixed(1)+'·ε₁ (dolny)',12,H-14);
+    const th1=0.6; // incoming angle from normal
+    const t2=Math.atan(Math.tan(th1)*ratio); // tan θ2 = (ε2/ε1) tanθ1
+    for(let k=-2;k<=2;k++){const hitX=W/2+k*90;
+      const ix=hitX-Math.tan(th1)*(my), iy=0; // start top
+      // incoming line to (hitX,my)
+      ctx.strokeStyle='rgba(77,166,255,0.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hitX-Math.tan(th1)*my,0);ctx.lineTo(hitX,my);ctx.stroke();
+      // outgoing
+      const dx=Math.tan(t2)*(H-my);ctx.strokeStyle='rgba(124,196,255,0.85)';ctx.beginPath();ctx.moveTo(hitX,my);ctx.lineTo(hitX+dx,H);ctx.stroke();
+      arrow(ctx,hitX,my,Math.sin(t2)*22,Math.cos(t2)*22,'#7cc4ff',1.6);
+    }
+    // normal dashed
+    ctx.setLineDash([4,4]);ctx.strokeStyle='#445';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#cde7d4';ctx.font='11px sans-serif';ctx.fillText('E_t ciągłe, D_n ciągłe → załamanie',12,my-8);
+  }
+  const d=register({active:false,update(){drawRefr(ratio);}});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a6Ratio'),v=document.getElementById('a6rv');if(s)s.oninput=()=>{ratio=+s.value;v.textContent=ratio.toFixed(1);};
+})();
+
+/* ===== A7 · DRYF ===== */
+(function(){
+  const cv=document.getElementById('cA7');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let U=1;const E=[];for(let i=0;i<55;i++)E.push({x:Math.random()*W,y:30+Math.random()*(H-60),vx:(Math.random()-0.5)*60,vy:(Math.random()-0.5)*60});
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);ctx.fillStyle='rgba(40,48,77,0.5)';ctx.fillRect(0,25,W,H-50);
+    ctx.fillStyle='#fbbf24';ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('+',6,H/2+4);ctx.textAlign='right';ctx.fillText('−',W-6,H/2+4);
+    for(const e of E){e.vx+=(Math.random()-0.5)*200*dt;e.vy+=(Math.random()-0.5)*200*dt;e.vx*=0.9;e.vy*=0.9;
+      e.x+=(e.vx+U*55)*dt;e.y+=e.vy*dt;
+      if(e.x>W)e.x=0;if(e.x<0)e.x=W;if(e.y<28){e.y=28;e.vy*=-1;}if(e.y>H-28){e.y=H-28;e.vy*=-1;}
+      ctx.fillStyle='#7cc4ff';ctx.beginPath();ctx.arc(e.x,e.y,3,0,7);ctx.fill();}
+    const iv=document.getElementById('a7iv');if(iv)iv.textContent=U.toFixed(1);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a7U'),v=document.getElementById('a7uv');if(s)s.oninput=()=>{U=+s.value;v.textContent=U.toFixed(1);};
+})();
+
+/* ===== A8 · WĘZEŁ KIRCHHOFFA ===== */
+(function(){
+  const cv=document.getElementById('cA8');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let split=0.5;const nx=W*0.5,ny=H*0.5;
+  const A=[],B=[],C=[];for(let i=0;i<14;i++){A.push(Math.random());B.push(Math.random());C.push(Math.random());}
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);
+    // wires
+    ctx.lineWidth=3;
+    ctx.strokeStyle='#445a8a';ctx.beginPath();ctx.moveTo(20,ny);ctx.lineTo(nx,ny);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(nx,ny);ctx.lineTo(W-20,ny-70);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(nx,ny);ctx.lineTo(W-20,ny+70);ctx.stroke();
+    // node
+    ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(nx,ny,6,0,7);ctx.fill();
+    // dots flowing
+    function flow(arr,x1,y1,x2,y2,rate,col){for(let i=0;i<arr.length;i++){arr[i]+=dt*rate*0.5;if(arr[i]>1)arr[i]-=1;
+      const x=x1+(x2-x1)*arr[i],y=y1+(y2-y1)*arr[i];ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();}}
+    flow(A,20,ny,nx,ny,1.4,'#22d3ee');
+    flow(B,nx,ny,W-20,ny-70,1.4*split,'#4ade80');
+    flow(C,nx,ny,W-20,ny+70,1.4*(1-split),'#ff8fcf');
+    ctx.fillStyle='#22d3ee';ctx.font='13px sans-serif';ctx.textAlign='left';ctx.fillText('I₁',30,ny-10);
+    ctx.fillStyle='#4ade80';ctx.fillText('I₂ = '+(split*100|0)+'%',W-110,ny-66);
+    ctx.fillStyle='#ff8fcf';ctx.fillText('I₃ = '+((1-split)*100|0)+'%',W-110,ny+80);
+    const st=document.getElementById('a8stat');if(st)st.textContent='I₁ = I₂ + I₃ (zachowanie ładunku)';
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a8Split'),v=document.getElementById('a8sv');if(s)s.oninput=()=>{split=+s.value;v.textContent=(split*100|0)+'%';};
+})();
+
+/* ===== A9 · RC ===== */
+(function(){
+  const cv=document.getElementById('cA9');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let R=1,C=1,charging=true,t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;const tau=R*C;if(t>tau*6)t=0;clr(ctx,W,H);
+    const ox=58,oy=H-38,pw=W-150,ph=H-78;
+    ctx.strokeStyle='#27304d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+pw,oy);ctx.moveTo(ox,oy);ctx.lineTo(ox,oy-ph);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('t',ox+pw,oy+15);ctx.fillText('q',ox-15,oy-ph+6);
+    ctx.strokeStyle=charging?'#4ade80':'#ff6b6b';ctx.lineWidth=2.4;ctx.beginPath();
+    for(let i=0;i<=pw;i++){const tt=i/pw*tau*6;const q=charging?(1-Math.exp(-tt/tau)):Math.exp(-tt/tau);const y=oy-q*ph;if(i===0)ctx.moveTo(ox+i,y);else ctx.lineTo(ox+i,y);}
+    ctx.stroke();
+    const xt=ox+(tau/(tau*6))*pw;ctx.setLineDash([4,4]);ctx.strokeStyle='#fbbf24';ctx.beginPath();ctx.moveTo(xt,oy);ctx.lineTo(xt,oy-ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#fbbf24';ctx.fillText('τ',xt,oy+15);
+    const q=charging?(1-Math.exp(-t/tau)):Math.exp(-t/tau);const px=ox+(t/(tau*6))*pw,py=oy-q*ph;
+    ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();
+    const capx=W-44,capy=58;ctx.strokeStyle='#97a3c7';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(capx-18,capy);ctx.lineTo(capx+18,capy);ctx.moveTo(capx-18,capy+44);ctx.lineTo(capx+18,capy+44);ctx.stroke();
+    ctx.fillStyle='rgba(34,211,238,0.5)';ctx.fillRect(capx-16,capy+44-q*40,32,q*40);
+    ctx.fillStyle='#97a3c7';ctx.font='11px sans-serif';ctx.fillText('q='+q.toFixed(2),capx,capy-8);
+  }});
+  cv._demo=d;io.observe(cv);
+  const rs=document.getElementById('a9R'),rv=document.getElementById('a9rv'),cs=document.getElementById('a9C'),cvv=document.getElementById('a9cv'),tv=document.getElementById('a9tau');
+  function upd(){R=+rs.value;C=+cs.value;rv.textContent=R.toFixed(1);cvv.textContent=C.toFixed(1);tv.textContent=(R*C).toFixed(2);t=0;}
+  if(rs){rs.oninput=upd;cs.oninput=upd;}
+  const mb=document.getElementById('a9Mode');if(mb)mb.onclick=()=>{charging=!charging;mb.textContent=charging?'Ładowanie':'Rozładowanie';t=0;};
+})();
+
+/* ===== A10 · ρ(T) ===== */
+(function(){
+  const cv=document.getElementById('cA10');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let T=1;
+  const d=register({active:false,update(){
+    clr(ctx,W,H);const ox=52,oy=H-38,pw=W-90,ph=H-72;
+    ctx.strokeStyle='#27304d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+pw,oy);ctx.moveTo(ox,oy);ctx.lineTo(ox,oy-ph);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('T',ox+pw,oy+15);ctx.fillText('ρ',ox-15,oy-ph+6);
+    // metal: linear rising
+    ctx.strokeStyle='#4da6ff';ctx.lineWidth=2.4;ctx.beginPath();
+    for(let i=0;i<=pw;i++){const x=i/pw*2.6;const rho=0.2+x*0.28;const y=oy-Math.min(ph,rho*ph);if(i===0)ctx.moveTo(ox+i,y);else ctx.lineTo(ox+i,y);}ctx.stroke();
+    // semiconductor: falling exp
+    ctx.strokeStyle='#ff5db1';ctx.lineWidth=2.4;ctx.beginPath();
+    for(let i=0;i<=pw;i++){const x=i/pw*2.6;const rho=0.92*Math.exp(-x*1.3)+0.05;const y=oy-rho*ph;if(i===0)ctx.moveTo(ox+i,y);else ctx.lineTo(ox+i,y);}ctx.stroke();
+    // marker
+    const mx=ox+(T/2.6)*pw;ctx.setLineDash([4,4]);ctx.strokeStyle='#fbbf24';ctx.beginPath();ctx.moveTo(mx,oy);ctx.lineTo(mx,oy-ph);ctx.stroke();ctx.setLineDash([]);
+    const rM=0.2+T*0.28,rS=0.92*Math.exp(-T*1.3)+0.05;
+    ctx.fillStyle='#4da6ff';ctx.beginPath();ctx.arc(mx,oy-Math.min(ph,rM*ph),5,0,7);ctx.fill();
+    ctx.fillStyle='#ff5db1';ctx.beginPath();ctx.arc(mx,oy-rS*ph,5,0,7);ctx.fill();
+    ctx.fillStyle='#4da6ff';ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('metal: ρ rośnie (drgania sieci)',ox+10,28);
+    ctx.fillStyle='#ff5db1';ctx.fillText('półprzewodnik: ρ maleje (więcej nośników)',ox+10,46);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('a10T'),v=document.getElementById('a10tv');if(s)s.oninput=()=>{T=+s.value;v.textContent=T.toFixed(1);};
+})();
+
+/* ===== B1 · PRZEWÓD B ===== */
+(function(){
+  const cv=document.getElementById('cB1');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let I=1,dir=1,phase=0;
+  const d=register({active:false,update(dt){
+    phase+=dt*I*dir;clr(ctx,W,H);const cx=W/2,cy=H/2;
+    for(let k=1;k<=6;k++){const r=k*22;ctx.strokeStyle='rgba(255,93,177,'+(0.5/k+0.1)+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+      const a=phase*1.5/k;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      const tx=-Math.sin(a)*dir,ty=Math.cos(a)*dir;arrow(ctx,x,y,tx*12,ty*12,'#ff8fcf',1.6);}
+    ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(cx,cy,8,0,7);ctx.fill();
+    ctx.fillStyle='#04101f';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(dir>0?'⊙':'⊗',cx,cy+4);
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.fillText('B = μ₀I/2πr',cx,H-12);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b1I'),v=document.getElementById('b1iv');if(s)s.oninput=()=>{I=+s.value;v.textContent=I.toFixed(1);};
+  const b=document.getElementById('b1Dir');if(b)b.onclick=()=>{dir*=-1;b.textContent='Kierunek: '+(dir>0?'z ekranu ⊙':'w ekran ⊗');};
+})();
+
+/* ===== B2 · HALL ===== */
+(function(){
+  const cv=document.getElementById('cB2');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let B=1;const px=70,pw=W-140,py=70,ph=H-140;
+  const cr=[];for(let i=0;i<22;i++)cr.push({x:Math.random()*pw,y:Math.random()*ph});
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);
+    ctx.fillStyle='rgba(40,48,77,0.55)';ctx.fillRect(px,py,pw,ph);ctx.strokeStyle='#6678a8';ctx.lineWidth=2;ctx.strokeRect(px,py,pw,ph);
+    // B into screen markers
+    ctx.fillStyle='#888';ctx.font='12px sans-serif';ctx.textAlign='center';
+    for(let i=0;i<5;i++)for(let j=0;j<2;j++)ctx.fillText('⊗',px+pw*(i+.5)/5,py+ph*(j+.5)/2+4);
+    // accumulation: bottom -, top +
+    const acc=B/2.5;
+    ctx.fillStyle='rgba(255,93,177,'+(0.15+acc*0.5)+')';ctx.fillRect(px,py+ph-10,pw,10);
+    ctx.fillStyle='rgba(124,196,255,'+(0.15+acc*0.5)+')';ctx.fillRect(px,py,pw,10);
+    ctx.fillStyle='#ff8fcf';ctx.font='11px sans-serif';for(let i=0;i<6;i++)ctx.fillText('−',px+pw*(i+.5)/6,py+ph-2);
+    ctx.fillStyle='#7cc4ff';for(let i=0;i<6;i++)ctx.fillText('+',px+pw*(i+.5)/6,py+9);
+    // carriers drift right, pushed down by B
+    for(const c of cr){c.x+=70*dt;c.y+=B*26*dt;if(c.x>pw)c.x=0;if(c.y>ph)c.y=ph;ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(px+c.x,py+c.y,3,0,7);ctx.fill();}
+    arrow(ctx,px-40,py+ph/2,30,0,'#22d3ee',2);ctx.fillStyle='#22d3ee';ctx.textAlign='right';ctx.fillText('I',px-44,py+ph/2+4);
+    if(B>0.05)arrow(ctx,px+pw+30,py+ph-14,0,-ph+28,'#fbbf24',2);
+    ctx.fillStyle='#fbbf24';ctx.textAlign='left';ctx.fillText('U_H',px+pw+18,py+ph/2);
+    const st=document.getElementById('b2stat');if(st)st.textContent='U_H = IB/nqd  ∝ B = '+B.toFixed(1);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b2B'),v=document.getElementById('b2bv');if(s)s.oninput=()=>{B=+s.value;v.textContent=B.toFixed(1);};
+})();
+
+/* ===== B3 · CYKLOTRON ===== */
+(function(){
+  const cv=document.getElementById('cB3');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let B=1,ang=0;const cx=W/2,cy=H/2;
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);
+    // dees
+    ctx.fillStyle='rgba(40,48,77,0.5)';ctx.strokeStyle='#6678a8';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,108,Math.PI/2+0.06,Math.PI*1.5-0.06);ctx.lineTo(cx,cy+108);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,108,-Math.PI/2+0.06,Math.PI/2-0.06);ctx.lineTo(cx,cy-108);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#888';ctx.font='12px sans-serif';ctx.textAlign='center';
+    for(let i=0;i<4;i++)ctx.fillText('⊗',cx-60+(i%2)*120,cy-50+((i/2)|0)*100);
+    ang+=dt*1.6*B;
+    // spiral: radius grows with angle
+    ctx.strokeStyle='rgba(34,211,238,0.5)';ctx.lineWidth=1.5;ctx.beginPath();
+    let started=false;
+    for(let a=0;a<ang;a+=0.1){const r=4+ (a/ang)*100/(1)* (a*1.2/(ang+0.1)); const rr=4+a*2.0/B*0.6;const x=cx+Math.cos(a)*Math.min(102,rr),y=cy+Math.sin(a)*Math.min(102,rr);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}
+    ctx.stroke();
+    const rr=Math.min(102,4+ang*2.0/B*0.6);const x=cx+Math.cos(ang)*rr,y=cy+Math.sin(ang)*rr;
+    ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+    if(rr>=102)ang=0;
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.fillText('ωc = qB/m (niezależne od v) · r = mv/qB',cx,H-10);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b3B'),v=document.getElementById('b3bv');if(s)s.oninput=()=>{B=+s.value;v.textContent=B.toFixed(1);};
+})();
+
+/* ===== B4 · FARADAY ===== */
+(function(){
+  const cv=document.getElementById('cB4');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let v=1.2,mx=W*0.5,vdir=1,phase=0;
+  const loopX=W*0.5,loopY=H*0.5;
+  const d=register({active:false,update(dt){
+    clr(ctx,W,H);
+    mx+=vdir*v*90*dt;if(mx>W*0.72){mx=W*0.72;vdir=-1;}if(mx<W*0.28){mx=W*0.28;vdir=1;}
+    const dist=Math.abs(mx-loopX);const emf=v*Math.max(0,1-dist/120)*vdir;
+    // loop (ellipse)
+    ctx.strokeStyle='#4da6ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(loopX,loopY,26,70,0,0,7);ctx.stroke();
+    // induced current direction marker
+    if(Math.abs(emf)>0.05){phase+=emf*dt*6;const a=phase;const x=loopX+Math.cos(a)*26,y=loopY+Math.sin(a)*70;
+      ctx.fillStyle='#4ade80';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();}
+    // magnet
+    ctx.fillStyle='#ff6b6b';ctx.fillRect(mx-26,loopY-14,26,28);ctx.fillStyle='#6678a8';ctx.fillRect(mx,loopY-14,26,28);
+    ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('N',mx-13,loopY+4);ctx.fillText('S',mx+13,loopY+4);
+    // galvanometer
+    const gx=W-60,gy=60;ctx.strokeStyle='#6678a8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(gx,gy,28,0,7);ctx.stroke();
+    ctx.strokeStyle='#fbbf24';ctx.lineWidth=2;const na=-Math.PI/2+Math.max(-1,Math.min(1,emf))*1.0;
+    ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+Math.cos(na)*22,gy+Math.sin(na)*22);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='10px sans-serif';ctx.fillText('galwanometr',gx,gy+42);
+    const e=document.getElementById('b4emf');if(e)e.textContent=emf.toFixed(2);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b4V'),vv=document.getElementById('b4vv');if(s)s.oninput=()=>{v=+s.value;vv.textContent=v.toFixed(1);};
+})();
+
+/* ===== B5 · TRANSFORMATOR ===== */
+(function(){
+  const cv=document.getElementById('cB5');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let ratio=2,t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);
+    // core
+    ctx.strokeStyle='#6678a8';ctx.lineWidth=10;ctx.strokeRect(W*0.32,50,W*0.36,H-100);
+    // primary coil (left)
+    ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;for(let i=0;i<5;i++){const y=80+i*30;ctx.beginPath();ctx.arc(W*0.32,y+15,13,-1.2,1.2);ctx.stroke();}
+    // secondary coil (right) count ~ ratio
+    ctx.strokeStyle='#22d3ee';const ns=Math.max(2,Math.round(5*ratio));
+    for(let i=0;i<Math.min(ns,9);i++){const y=70+i*(H-140)/Math.min(ns,9);ctx.beginPath();ctx.arc(W*0.68,y+12,13,Math.PI-1.2,Math.PI+1.2);ctx.stroke();}
+    // flux flowing in core (dashes)
+    ctx.setLineDash([8,8]);ctx.lineDashOffset=-t*40;ctx.strokeStyle='rgba(124,196,255,0.6)';ctx.lineWidth=2;ctx.strokeRect(W*0.32,50,W*0.36,H-100);ctx.setLineDash([]);ctx.lineDashOffset=0;
+    // waveforms
+    const u1=Math.sin(t*3),u2=ratio*Math.sin(t*3);
+    function wave(cx,col,amp){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<60;i++){const x=cx-28+i;const y=H-26+ -Math.sin(t*3 - i*0.12)*amp*10;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+    wave(W*0.2,'#fbbf24',1);wave(W*0.8,'#22d3ee',Math.min(2.4,ratio));
+    ctx.fillStyle='#fbbf24';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('pierwotne N₁',W*0.2,46);
+    ctx.fillStyle='#22d3ee';ctx.fillText('wtórne N₂',W*0.8,46);
+    const st=document.getElementById('b5stat');if(st)st.textContent='U₂/U₁ = N₂/N₁ = '+ratio.toFixed(1);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b5N'),v=document.getElementById('b5nv');if(s)s.oninput=()=>{ratio=+s.value;v.textContent=ratio.toFixed(1);};
+})();
+
+/* ===== B6 · RL ===== */
+(function(){
+  const cv=document.getElementById('cB6');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let L=1,R=1,t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;const tau=L/R;if(t>tau*6)t=0;clr(ctx,W,H);
+    const ox=52,oy=H-38,pw=W-90,ph=H-72;
+    ctx.strokeStyle='#27304d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+pw,oy);ctx.moveTo(ox,oy);ctx.lineTo(ox,oy-ph);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('t',ox+pw,oy+15);ctx.fillText('I',ox-14,oy-ph+6);
+    ctx.strokeStyle='#4da6ff';ctx.lineWidth=2.4;ctx.beginPath();
+    for(let i=0;i<=pw;i++){const tt=i/pw*tau*6;const I=1-Math.exp(-tt/tau);const y=oy-I*ph;if(i===0)ctx.moveTo(ox+i,y);else ctx.lineTo(ox+i,y);}ctx.stroke();
+    const xt=ox+(tau/(tau*6))*pw;ctx.setLineDash([4,4]);ctx.strokeStyle='#fbbf24';ctx.beginPath();ctx.moveTo(xt,oy);ctx.lineTo(xt,oy-ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#fbbf24';ctx.fillText('τ',xt,oy+15);
+    const I=1-Math.exp(-t/tau),px=ox+(t/(tau*6))*pw,py=oy-I*ph;ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();
+    ctx.fillStyle='#97a3c7';ctx.textAlign='left';ctx.fillText('I(t) = (ε/R)(1−e^(−t/τ))',ox+10,26);
+  }});
+  cv._demo=d;io.observe(cv);
+  const ls=document.getElementById('b6L'),lv=document.getElementById('b6lv'),rs=document.getElementById('b6R'),rv=document.getElementById('b6rv'),tv=document.getElementById('b6tau');
+  function upd(){L=+ls.value;R=+rs.value;lv.textContent=L.toFixed(1);rv.textContent=R.toFixed(1);tv.textContent=(L/R).toFixed(2);t=0;}
+  if(ls){ls.oninput=upd;rs.oninput=upd;}
+})();
+
+/* ===== B7 · RLC ===== */
+(function(){
+  const cv=document.getElementById('cB7');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let w=1,L=1,C=1,t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);
+    // resonance curve right
+    const ox=W*0.5,oy=H-34,pw=W*0.46,ph=H-70;
+    ctx.strokeStyle='#27304d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+pw,oy);ctx.moveTo(ox,oy);ctx.lineTo(ox,oy-ph);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('ω',ox+pw,oy+14);ctx.fillText('I',ox-12,oy-ph+6);
+    const w0=1/Math.sqrt(L*C),R=0.35;
+    ctx.strokeStyle='#ff8fcf';ctx.lineWidth=2.2;ctx.beginPath();
+    for(let i=0;i<=pw;i++){const ww=i/pw*3;const X=ww*L-1/(ww*C);const Z=Math.sqrt(R*R+X*X);const I=0.35/Z;const y=oy-Math.min(ph,I*ph*0.9);if(i===0)ctx.moveTo(ox+i,y);else ctx.lineTo(ox+i,y);}ctx.stroke();
+    const wx=ox+(Math.min(3,w0)/3)*pw;ctx.setLineDash([4,4]);ctx.strokeStyle='#4ade80';ctx.beginPath();ctx.moveTo(wx,oy);ctx.lineTo(wx,oy-ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#4ade80';ctx.fillText('ω₀',wx,oy-ph-2);
+    const cwx=ox+(Math.min(3,w)/3)*pw;const Xc=w*L-1/(w*C);const Zc=Math.sqrt(R*R+Xc*Xc);const Ic=0.35/Zc;
+    ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(cwx,oy-Math.min(ph,Ic*ph*0.9),5,0,7);ctx.fill();
+    // phasors left
+    const cx=W*0.24,cy=H*0.42,rad=58;
+    ctx.strokeStyle='#27304d';ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.stroke();
+    const phi=Math.atan2(Xc,R); // current lags voltage by phi
+    arrow(ctx,cx,cy,Math.cos(t*2)*rad,Math.sin(t*2)*rad,'#fbbf24',2.2);
+    arrow(ctx,cx,cy,Math.cos(t*2-phi)*rad*0.8,Math.sin(t*2-phi)*rad*0.8,'#22d3ee',2.2);
+    ctx.fillStyle='#fbbf24';ctx.font='11px sans-serif';ctx.fillText('U',cx,cy-rad-6);ctx.fillStyle='#22d3ee';ctx.fillText('I',cx+rad+8,cy);
+    const deg=Math.round(-phi*180/Math.PI);
+    const st=document.getElementById('b7stat');if(st)st.textContent='φ = '+deg+'°'+(Math.abs(deg)<3?' (rezonans!)':'');
+  }});
+  cv._demo=d;io.observe(cv);
+  const ws=document.getElementById('b7w'),wv=document.getElementById('b7wv'),ls=document.getElementById('b7L'),lv=document.getElementById('b7lv'),cs=document.getElementById('b7C'),cvv=document.getElementById('b7cv');
+  function upd(){w=+ws.value;L=+ls.value;C=+cs.value;wv.textContent=w.toFixed(1);lv.textContent=L.toFixed(1);cvv.textContent=C.toFixed(1);}
+  if(ws){ws.oninput=upd;ls.oninput=upd;cs.oninput=upd;}
+})();
+
+/* ===== B8 · DIA/PARA/FERRO ===== */
+(function(){
+  const cv=document.getElementById('cB8');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let mode='para',Bf=1,t=0;const cols=8,rows=4;const seed=[];
+  for(let i=0;i<cols*rows;i++)seed.push(Math.random()*6.2831);
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);
+    const mx=46,my=44,gw=(W-2*mx)/cols,gh=(H-2*my)/rows;
+    // external field arrow
+    if(Bf>0.05){ctx.globalAlpha=0.25;arrow(ctx,20,H/2,W-40,0,'#fbbf24',3);ctx.globalAlpha=1;}
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const idx=r*cols+c;const x=mx+gw*(c+0.5),y=my+gh*(r+0.5);
+      let ang;
+      if(mode==='ferro'){ang=Bf>0.05?0:0; ang+=Math.sin(t*2+idx)*0.04;}
+      else if(mode==='para'){const align=Bf*0.9;ang=seed[idx]*(1-align)+0*align+Math.sin(t*3+idx)*0.25*(1-align*0.7);}
+      else {ang=Math.PI;ang+=Math.sin(t*4+idx)*0.05;} // dia: opposite to field
+      let len=14;if(mode==='dia')len=6+Bf*5;if(mode==='para')len=10;if(mode==='ferro')len=15;
+      const col=mode==='ferro'?'#4ade80':(mode==='dia'?'#ff6b6b':'#7cc4ff');
+      arrow(ctx,x-Math.cos(ang)*len/2,y-Math.sin(ang)*len/2,Math.cos(ang)*len,Math.sin(ang)*len,col,2);}
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.textAlign='center';
+    const lbl=mode==='ferro'?'ferro: domeny, momenty zgodne (trwałe)':(mode==='dia'?'dia: indukowane momenty PRZECIW polu':'para: częściowe ustawienie z polem (chaos termiczny)');
+    ctx.fillText(lbl,W/2,H-10);
+  }});
+  cv._demo=d;io.observe(cv);
+  document.querySelectorAll('[data-mag]').forEach(b=>b.onclick=()=>{mode=b.dataset.mag;document.querySelectorAll('[data-mag]').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+  const s=document.getElementById('b8B'),v=document.getElementById('b8hv');if(s)s.oninput=()=>{Bf=+s.value;v.textContent=Bf.toFixed(1);};
+})();
+
+/* ===== B9 · GRANICA MAGNETYCZNA ===== */
+(function(){
+  const cv=document.getElementById('cB9');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let ratio=3;const my=H/2;
+  const d=register({active:false,update(){
+    clr(ctx,W,H);
+    ctx.fillStyle='rgba(255,93,177,0.05)';ctx.fillRect(0,0,W,my);ctx.fillStyle='rgba(124,196,255,0.05)';ctx.fillRect(0,my,W,H-my);
+    ctx.strokeStyle='#6678a8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,my);ctx.lineTo(W,my);ctx.stroke();
+    ctx.fillStyle='#97a3c7';ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('μ₁ (górny)',12,24);ctx.fillText('μ₂ = '+ratio.toFixed(1)+'·μ₁ (dolny)',12,H-14);
+    const th1=0.6,t2=Math.atan(Math.tan(th1)*ratio);
+    for(let k=-2;k<=2;k++){const hitX=W/2+k*90;
+      ctx.strokeStyle='rgba(255,93,177,0.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hitX-Math.tan(th1)*my,0);ctx.lineTo(hitX,my);ctx.stroke();
+      const dx=Math.tan(t2)*(H-my);ctx.strokeStyle='rgba(255,143,207,0.85)';ctx.beginPath();ctx.moveTo(hitX,my);ctx.lineTo(hitX+dx,H);ctx.stroke();
+      arrow(ctx,hitX,my,Math.sin(t2)*22,Math.cos(t2)*22,'#ff8fcf',1.6);}
+    ctx.setLineDash([4,4]);ctx.strokeStyle='#445';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#cde7d4';ctx.font='11px sans-serif';ctx.fillText('B_n ciągłe, H_t ciągłe → załamanie',12,my-8);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b9Ratio'),v=document.getElementById('b9rv');if(s)s.oninput=()=>{ratio=+s.value;v.textContent=ratio.toFixed(1);};
+})();
+
+/* ===== B10 · PRĄD PRZESUNIĘCIA ===== */
+(function(){
+  const cv=document.getElementById('cB10');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let I=1,t=0,wire=[];for(let i=0;i<8;i++)wire.push(i/8);
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);const cy=H/2,p1=W*0.40,p2=W*0.60;
+    // wires
+    ctx.strokeStyle='#445a8a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(20,cy);ctx.lineTo(p1,cy);ctx.moveTo(p2,cy);ctx.lineTo(W-20,cy);ctx.stroke();
+    // plates
+    ctx.strokeStyle='#97a3c7';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p1,cy-44);ctx.lineTo(p1,cy+44);ctx.moveTo(p2,cy-44);ctx.lineTo(p2,cy+44);ctx.stroke();
+    // current dots in wire
+    for(let i=0;i<wire.length;i++){wire[i]+=dt*I*0.5;if(wire[i]>1)wire[i]-=1;const f=wire[i];
+      let x;if(f<0.5)x=20+(p1-20)*(f/0.5);else x=p2+(W-20-p2)*((f-0.5)/0.5);
+      ctx.fillStyle='#22d3ee';ctx.beginPath();ctx.arc(x,cy,3,0,7);ctx.fill();}
+    // growing E between plates
+    const ng=5;for(let i=0;i<ng;i++){const y=cy-32+i*16;arrow(ctx,p1+8,y,p2-p1-16,0,'rgba(255,107,107,0.8)',1.6);}
+    ctx.fillStyle='#ff6b6b';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('rosnące E = prąd przesunięcia I_d',(p1+p2)/2,cy-52);
+    // B circles around gap
+    const r=18+8*Math.sin(t*3);ctx.strokeStyle='rgba(255,93,177,0.6)';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse((p1+p2)/2,cy,(p2-p1)/2+10,54,0,0,7);ctx.stroke();
+    ctx.fillStyle='#ff8fcf';ctx.fillText('B',(p1+p2)/2+ (p2-p1)/2+20,cy);
+    ctx.fillStyle='#97a3c7';ctx.fillText('∮B·dl = μ₀ε₀ dΦ_E/dt',(p1+p2)/2,H-12);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b10I'),v=document.getElementById('b10iv');if(s)s.oninput=()=>{I=+s.value;v.textContent=I.toFixed(1);};
+})();
+
+/* ===== B11 · MAXWELL SPRZĘŻENIE ===== */
+(function(){
+  const cv=document.getElementById('cB11');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);
+    const eX=W*0.3,bX=W*0.7,cy=H/2;
+    const e=Math.sin(t*2.2),b=Math.sin(t*2.2-Math.PI/2);
+    // E bar (vertical, red)
+    arrow(ctx,eX,cy,0,-e*70,'#ff6b6b',4);arrow(ctx,eX,cy,0,e*0,'#ff6b6b',1);
+    ctx.fillStyle='#ff6b6b';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('E',eX,cy+90);
+    // B bar (horizontal, blue) -> represent into/out by circle size
+    const br=Math.abs(b)*36+4;ctx.strokeStyle='#4da6ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(bX,cy,br,0,7);ctx.stroke();
+    ctx.fillStyle='#4da6ff';ctx.font='14px sans-serif';ctx.fillText(b>0?'⊙':'⊗',bX,cy+5);ctx.font='bold 15px sans-serif';ctx.fillText('B',bX,cy+90);
+    // coupling arrows
+    ctx.strokeStyle='rgba(251,191,36,0.7)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(eX+24,cy-50);ctx.quadraticCurveTo(W/2,cy-90,bX-br-8,cy-30);ctx.stroke();
+    arrow(ctx,bX-br-8,cy-30,6,8,'#fbbf24',2);
+    ctx.beginPath();ctx.moveTo(bX-br-8,cy+30);ctx.quadraticCurveTo(W/2,cy+90,eX+24,cy+50);ctx.stroke();
+    arrow(ctx,eX+24,cy+50,-6,-8,'#fbbf24',2);
+    ctx.fillStyle='#fbbf24';ctx.font='11px sans-serif';ctx.fillText('∂E/∂t → B',W/2,cy-72);ctx.fillText('∂B/∂t → E',W/2,cy+82);
+    ctx.fillStyle='#97a3c7';ctx.fillText('zmienne pola napędzają się nawzajem',W/2,24);
+  }});
+  cv._demo=d;io.observe(cv);
+})();
+
+/* ===== B12 · FALA EM ===== */
+(function(){
+  const cv=document.getElementById('cB12');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let f=1,t=0;
+  const d=register({active:false,update(dt){
+    t+=dt;clr(ctx,W,H);const cy=H/2;
+    ctx.strokeStyle='#27304d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(30,cy);ctx.lineTo(W-20,cy);ctx.stroke();
+    arrow(ctx,W-60,cy,40,0,'#fbbf24',2);ctx.fillStyle='#fbbf24';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('kierunek ruchu (E×B)',W-90,cy-8);
+    // E red (vertical), B blue (drawn as horizontal offset for 3D feel)
+    ctx.strokeStyle='#ff6b6b';ctx.lineWidth=2.2;ctx.beginPath();
+    for(let x=30;x<W-20;x+=4){const ph=(x-30)*0.05*f - t*3;const y=cy-Math.sin(ph)*60;if(x===30)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+    ctx.strokeStyle='#4da6ff';ctx.lineWidth=2.2;ctx.beginPath();
+    for(let x=30;x<W-20;x+=4){const ph=(x-30)*0.05*f - t*3;const y=cy-Math.sin(ph)*30;const xx=x+Math.sin(ph)*0;if(x===30)ctx.moveTo(x,cy+ (cy-y));else ctx.lineTo(x,cy+(cy-y));}ctx.stroke();
+    // vertical sticks for E
+    for(let x=30;x<W-20;x+=22){const ph=(x-30)*0.05*f - t*3;const y=cy-Math.sin(ph)*60;ctx.strokeStyle='rgba(255,107,107,0.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(x,y);ctx.stroke();}
+    ctx.fillStyle='#ff6b6b';ctx.textAlign='left';ctx.fillText('E',34,cy-64);ctx.fillStyle='#4da6ff';ctx.fillText('B',34,cy+40);
+    ctx.fillStyle='#97a3c7';ctx.textAlign='center';ctx.fillText('E ⊥ B ⊥ k,  E = cB,  w fazie',W/2,H-10);
+  }});
+  cv._demo=d;io.observe(cv);
+  const s=document.getElementById('b12f'),v=document.getElementById('b12fv');if(s)s.oninput=()=>{f=+s.value;v.textContent=f.toFixed(1);};
+})();
+
+/* ====================== nawigacja: podświetlanie ====================== */
+(function(){
+  const links=[...document.querySelectorAll('nav a')];
+  const map={};links.forEach(a=>{const id=a.getAttribute('href').slice(1);map[id]=a;});
+  const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('section').forEach(s=>so.observe(s));
+})();
+</script>
+</body>
+</html>
